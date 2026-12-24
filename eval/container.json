@@ -1,0 +1,18 @@
+{
+  "commit": "28cbecafc8e494b676d7483e0bc23cf74c139113",
+  "requests": 14,
+  "accepted": 8,
+  "overload_503": 6,
+  "completed": 8,
+  "memory_observations": [
+    "61.16MiB / 512MiB",
+    "60.63MiB / 512MiB"
+  ],
+  "cgroup_peak_mib": 64.37,
+  "memory_limit_mib": 512.0,
+  "sse": {
+    "source": "sse",
+    "seconds_between_events": 0.656
+  },
+  "elapsed_seconds": 5.776
+}

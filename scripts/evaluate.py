@@ -206,6 +206,46 @@ def dump(path: Path, data: dict[str, Any]) -> None:
     path.write_text(json.dumps(data, ensure_ascii=False, indent=2, sort_keys=True) + "\n")
 
 
+def sync_readme(report: dict[str, Any]) -> None:
+    path = Path("README.md")
+    before = "<!-- evaluation:start -->"
+    after = "<!-- evaluation:end -->"
+    if not path.exists() or before not in path.read_text():
+        return
+    main = report.get("final_test", report)
+    result = main["modes"]
+    lines = [
+        f"{main['floods']} synthetic floods. Intervals are 95% Wilson confidence intervals.",
+        "",
+        "| Reader | Alerts surfaced | 95% interval | Harmless messages kept per flood |",
+        "| --- | ---: | ---: | ---: |",
+    ]
+    for label, key in (("Swiss keyword search", "swiss_keywords"), ("SignalKept local", "local")):
+        mode = result[key]
+        alerts = mode["alerts"]
+        lower, upper = alerts["ci95"]
+        workload = mode["harmless_kept_per_flood"]["mean"]
+        lines.append(
+            f"| {label} | {alerts['found']} of {alerts['total']} | "
+            f"{lower:.0%} to {upper:.0%} | {workload:.1f} |"
+        )
+    if "first_pass_performance" in report:
+        performance = report["first_pass_performance"]
+        timing = performance["median_ms"]
+        lines.extend(
+            [
+                "",
+                f"Median first pass on {performance['messages_per_trial']:,} messages was "
+                f"{timing['median']:.0f} ms on {performance['cpu']} over {timing['n']} runs. "
+                "[Performance record](eval/performance.json)",
+            ]
+        )
+    lines.extend(["", "[Machine-readable results](eval/results.json) · [Misses](eval/MISSES.md)"])
+    prefix, tail = path.read_text().split(before, 1)
+    _, suffix = tail.split(after, 1)
+    path.write_text(prefix + before + "\n" + "\n".join(lines) + "\n" + after + suffix)
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--quick", action="store_true")
@@ -285,6 +325,7 @@ def main() -> None:
                 if evidence.exists():
                     report[key] = json.loads(evidence.read_text())
             dump(RESULTS / "results.json", report)
+            sync_readme(report)
             if FINAL.with_suffix(".md").exists():
                 missing += (
                     "\n"

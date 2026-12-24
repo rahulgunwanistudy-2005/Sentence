@@ -1,0 +1,42 @@
+{
+  "system": "darwin",
+  "cpu": "Apple M1",
+  "browser": "158.0.8127.110",
+  "metric": "Click to the original line after the reveal animation, on local synthetic replay",
+  "viewports": {
+    "desktop": {
+      "n": 6,
+      "samples_ms": [
+        828,
+        930,
+        879,
+        874,
+        899,
+        892
+      ],
+      "median_ms": 885.5,
+      "worst_ms": 930,
+      "median_ci95_ms": [
+        851,
+        914.5
+      ]
+    },
+    "emulated_360": {
+      "n": 6,
+      "samples_ms": [
+        935,
+        897,
+        881,
+        879,
+        873,
+        890
+      ],
+      "median_ms": 885.5,
+      "worst_ms": 935,
+      "median_ci95_ms": [
+        876,
+        916
+      ]
+    }
+  }
+}

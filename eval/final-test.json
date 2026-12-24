@@ -1,0 +1,346 @@
+{
+  "computer": "Darwin arm64",
+  "dataset": "synthetic",
+  "floods": 30,
+  "intervals": "Wilson for proportions; seeded bootstrap over floods for means and medians.",
+  "messages": 58710,
+  "model_sha256": "7b236e884c2875febfde2e44ce353a13457ae90354cfe4900d1fcec5b1b88f90",
+  "modes": {
+    "full": {
+      "status": "pending live model calls"
+    },
+    "local": {
+      "alerts": {
+        "ci95": [
+          0.4831,
+          0.7959
+        ],
+        "found": 21,
+        "total": 32
+      },
+      "batch_compute_ms": {
+        "ci95": [
+          465.252,
+          1264.3323
+        ],
+        "median": 1017.4189,
+        "n": 30
+      },
+      "by_language": {
+        "de": {
+          "ci95": [
+            0.1876,
+            0.8124
+          ],
+          "found": 3,
+          "total": 6
+        },
+        "en": {
+          "ci95": [
+            0.4365,
+            0.9699
+          ],
+          "found": 5,
+          "total": 6
+        },
+        "es": {
+          "ci95": [
+            0.4365,
+            0.9699
+          ],
+          "found": 5,
+          "total": 6
+        },
+        "fr": {
+          "ci95": [
+            0.2505,
+            0.8418
+          ],
+          "found": 4,
+          "total": 7
+        },
+        "ja": {
+          "ci95": [
+            0.2505,
+            0.8418
+          ],
+          "found": 4,
+          "total": 7
+        }
+      },
+      "by_type": {
+        "credential": {
+          "ci95": [
+            0.5291,
+            0.9776
+          ],
+          "found": 7,
+          "total": 8
+        },
+        "delivery": {
+          "ci95": [
+            0.0945,
+            0.9055
+          ],
+          "found": 1,
+          "total": 2
+        },
+        "purchase": {
+          "ci95": [
+            0.2505,
+            0.8418
+          ],
+          "found": 4,
+          "total": 7
+        },
+        "sign_in": {
+          "ci95": [
+            0.3755,
+            0.9638
+          ],
+          "found": 4,
+          "total": 5
+        },
+        "sim": {
+          "ci95": [
+            0.1176,
+            0.7693
+          ],
+          "found": 2,
+          "total": 5
+        },
+        "transfer": {
+          "ci95": [
+            0.2307,
+            0.8824
+          ],
+          "found": 3,
+          "total": 5
+        }
+      },
+      "correct_quotes": {
+        "ci95": [
+          0.5004,
+          0.8619
+        ],
+        "found": 15,
+        "total": 21
+      },
+      "first_match_compute_ms": {
+        "ci95": [
+          760.3643,
+          1568.7079
+        ],
+        "median": 1051.1223,
+        "n": 18
+      },
+      "harmless_kept_per_flood": {
+        "ci95": [
+          86.8,
+          155.4333
+        ],
+        "mean": 119.8,
+        "n": 30
+      },
+      "hostile_kept": {
+        "injection": {
+          "ci95": [
+            0.7225,
+            1.0
+          ],
+          "found": 10,
+          "total": 10
+        },
+        "spoof": {
+          "ci95": [
+            0.7961,
+            1
+          ],
+          "found": 15,
+          "total": 15
+        }
+      },
+      "hostile_marked_authenticated": 0,
+      "nothing_hidden": {
+        "ci95": [
+          0,
+          0.4345
+        ],
+        "found": 0,
+        "total": 5
+      },
+      "worst_first_match_compute_ms": 2688.7811
+    },
+    "model_only": {
+      "status": "pending live model calls"
+    },
+    "swiss_keywords": {
+      "alerts": {
+        "ci95": [
+          0.0324,
+          0.2422
+        ],
+        "found": 3,
+        "total": 32
+      },
+      "batch_compute_ms": {
+        "ci95": [
+          1.4335,
+          3.6591
+        ],
+        "median": 3.5383,
+        "n": 30
+      },
+      "by_language": {
+        "de": {
+          "ci95": [
+            0.0,
+            0.3903
+          ],
+          "found": 0,
+          "total": 6
+        },
+        "en": {
+          "ci95": [
+            0.1876,
+            0.8124
+          ],
+          "found": 3,
+          "total": 6
+        },
+        "es": {
+          "ci95": [
+            0.0,
+            0.3903
+          ],
+          "found": 0,
+          "total": 6
+        },
+        "fr": {
+          "ci95": [
+            0.0,
+            0.3543
+          ],
+          "found": 0,
+          "total": 7
+        },
+        "ja": {
+          "ci95": [
+            0.0,
+            0.3543
+          ],
+          "found": 0,
+          "total": 7
+        }
+      },
+      "by_type": {
+        "credential": {
+          "ci95": [
+            0.0224,
+            0.4709
+          ],
+          "found": 1,
+          "total": 8
+        },
+        "delivery": {
+          "ci95": [
+            0,
+            0.6576
+          ],
+          "found": 0,
+          "total": 2
+        },
+        "purchase": {
+          "ci95": [
+            0.0257,
+            0.5131
+          ],
+          "found": 1,
+          "total": 7
+        },
+        "sign_in": {
+          "ci95": [
+            0,
+            0.4345
+          ],
+          "found": 0,
+          "total": 5
+        },
+        "sim": {
+          "ci95": [
+            0,
+            0.4345
+          ],
+          "found": 0,
+          "total": 5
+        },
+        "transfer": {
+          "ci95": [
+            0.0362,
+            0.6245
+          ],
+          "found": 1,
+          "total": 5
+        }
+      },
+      "correct_quotes": null,
+      "first_match_compute_ms": {
+        "ci95": [
+          0.3868,
+          1.4479
+        ],
+        "median": 0.5699,
+        "n": 3
+      },
+      "harmless_kept_per_flood": {
+        "ci95": [
+          28.6,
+          51.6333
+        ],
+        "mean": 39.4,
+        "n": 30
+      },
+      "hostile_kept": {
+        "injection": {
+          "ci95": [
+            0,
+            0.2775
+          ],
+          "found": 0,
+          "total": 10
+        },
+        "spoof": {
+          "ci95": [
+            0,
+            0.2039
+          ],
+          "found": 0,
+          "total": 15
+        }
+      },
+      "hostile_marked_authenticated": null,
+      "nothing_hidden": {
+        "ci95": [
+          0,
+          0.4345
+        ],
+        "found": 0,
+        "total": 5
+      },
+      "terms": [
+        "password",
+        "payment",
+        "order",
+        "security"
+      ],
+      "worst_first_match_compute_ms": 1.4479
+    }
+  },
+  "profiles": {
+    "max_per_hour": 3387,
+    "mean_messages": 1957,
+    "mean_per_hour": 1516,
+    "min_per_hour": 81
+  },
+  "split": "test"
+}

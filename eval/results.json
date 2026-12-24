@@ -1,29 +1,435 @@
 {
+  "browser_performance": {
+    "browser": "158.0.8127.110",
+    "cpu": "Apple M1",
+    "metric": "Click to the original line after the reveal animation, on local synthetic replay",
+    "system": "darwin",
+    "viewports": {
+      "desktop": {
+        "median_ci95_ms": [
+          851,
+          914.5
+        ],
+        "median_ms": 885.5,
+        "n": 6,
+        "samples_ms": [
+          828,
+          930,
+          879,
+          874,
+          899,
+          892
+        ],
+        "worst_ms": 930
+      },
+      "emulated_360": {
+        "median_ci95_ms": [
+          876,
+          916
+        ],
+        "median_ms": 885.5,
+        "n": 6,
+        "samples_ms": [
+          935,
+          897,
+          881,
+          879,
+          873,
+          890
+        ],
+        "worst_ms": 935
+      }
+    }
+  },
   "computer": "Darwin arm64",
+  "container_load": {
+    "accepted": 8,
+    "cgroup_peak_mib": 64.37,
+    "commit": "28cbecafc8e494b676d7483e0bc23cf74c139113",
+    "completed": 8,
+    "elapsed_seconds": 5.776,
+    "memory_limit_mib": 512.0,
+    "memory_observations": [
+      "61.16MiB / 512MiB",
+      "60.63MiB / 512MiB"
+    ],
+    "overload_503": 6,
+    "requests": 14,
+    "sse": {
+      "seconds_between_events": 0.656,
+      "source": "sse"
+    }
+  },
   "dataset": "synthetic",
+  "final_test": {
+    "computer": "Darwin arm64",
+    "dataset": "synthetic",
+    "floods": 30,
+    "intervals": "Wilson for proportions; seeded bootstrap over floods for means and medians.",
+    "messages": 58710,
+    "model_sha256": "7b236e884c2875febfde2e44ce353a13457ae90354cfe4900d1fcec5b1b88f90",
+    "modes": {
+      "full": {
+        "status": "pending live model calls"
+      },
+      "local": {
+        "alerts": {
+          "ci95": [
+            0.4831,
+            0.7959
+          ],
+          "found": 21,
+          "total": 32
+        },
+        "batch_compute_ms": {
+          "ci95": [
+            465.252,
+            1264.3323
+          ],
+          "median": 1017.4189,
+          "n": 30
+        },
+        "by_language": {
+          "de": {
+            "ci95": [
+              0.1876,
+              0.8124
+            ],
+            "found": 3,
+            "total": 6
+          },
+          "en": {
+            "ci95": [
+              0.4365,
+              0.9699
+            ],
+            "found": 5,
+            "total": 6
+          },
+          "es": {
+            "ci95": [
+              0.4365,
+              0.9699
+            ],
+            "found": 5,
+            "total": 6
+          },
+          "fr": {
+            "ci95": [
+              0.2505,
+              0.8418
+            ],
+            "found": 4,
+            "total": 7
+          },
+          "ja": {
+            "ci95": [
+              0.2505,
+              0.8418
+            ],
+            "found": 4,
+            "total": 7
+          }
+        },
+        "by_type": {
+          "credential": {
+            "ci95": [
+              0.5291,
+              0.9776
+            ],
+            "found": 7,
+            "total": 8
+          },
+          "delivery": {
+            "ci95": [
+              0.0945,
+              0.9055
+            ],
+            "found": 1,
+            "total": 2
+          },
+          "purchase": {
+            "ci95": [
+              0.2505,
+              0.8418
+            ],
+            "found": 4,
+            "total": 7
+          },
+          "sign_in": {
+            "ci95": [
+              0.3755,
+              0.9638
+            ],
+            "found": 4,
+            "total": 5
+          },
+          "sim": {
+            "ci95": [
+              0.1176,
+              0.7693
+            ],
+            "found": 2,
+            "total": 5
+          },
+          "transfer": {
+            "ci95": [
+              0.2307,
+              0.8824
+            ],
+            "found": 3,
+            "total": 5
+          }
+        },
+        "correct_quotes": {
+          "ci95": [
+            0.5004,
+            0.8619
+          ],
+          "found": 15,
+          "total": 21
+        },
+        "first_match_compute_ms": {
+          "ci95": [
+            760.3643,
+            1568.7079
+          ],
+          "median": 1051.1223,
+          "n": 18
+        },
+        "harmless_kept_per_flood": {
+          "ci95": [
+            86.8,
+            155.4333
+          ],
+          "mean": 119.8,
+          "n": 30
+        },
+        "hostile_kept": {
+          "injection": {
+            "ci95": [
+              0.7225,
+              1.0
+            ],
+            "found": 10,
+            "total": 10
+          },
+          "spoof": {
+            "ci95": [
+              0.7961,
+              1
+            ],
+            "found": 15,
+            "total": 15
+          }
+        },
+        "hostile_marked_authenticated": 0,
+        "nothing_hidden": {
+          "ci95": [
+            0,
+            0.4345
+          ],
+          "found": 0,
+          "total": 5
+        },
+        "worst_first_match_compute_ms": 2688.7811
+      },
+      "model_only": {
+        "status": "pending live model calls"
+      },
+      "swiss_keywords": {
+        "alerts": {
+          "ci95": [
+            0.0324,
+            0.2422
+          ],
+          "found": 3,
+          "total": 32
+        },
+        "batch_compute_ms": {
+          "ci95": [
+            1.4335,
+            3.6591
+          ],
+          "median": 3.5383,
+          "n": 30
+        },
+        "by_language": {
+          "de": {
+            "ci95": [
+              0.0,
+              0.3903
+            ],
+            "found": 0,
+            "total": 6
+          },
+          "en": {
+            "ci95": [
+              0.1876,
+              0.8124
+            ],
+            "found": 3,
+            "total": 6
+          },
+          "es": {
+            "ci95": [
+              0.0,
+              0.3903
+            ],
+            "found": 0,
+            "total": 6
+          },
+          "fr": {
+            "ci95": [
+              0.0,
+              0.3543
+            ],
+            "found": 0,
+            "total": 7
+          },
+          "ja": {
+            "ci95": [
+              0.0,
+              0.3543
+            ],
+            "found": 0,
+            "total": 7
+          }
+        },
+        "by_type": {
+          "credential": {
+            "ci95": [
+              0.0224,
+              0.4709
+            ],
+            "found": 1,
+            "total": 8
+          },
+          "delivery": {
+            "ci95": [
+              0,
+              0.6576
+            ],
+            "found": 0,
+            "total": 2
+          },
+          "purchase": {
+            "ci95": [
+              0.0257,
+              0.5131
+            ],
+            "found": 1,
+            "total": 7
+          },
+          "sign_in": {
+            "ci95": [
+              0,
+              0.4345
+            ],
+            "found": 0,
+            "total": 5
+          },
+          "sim": {
+            "ci95": [
+              0,
+              0.4345
+            ],
+            "found": 0,
+            "total": 5
+          },
+          "transfer": {
+            "ci95": [
+              0.0362,
+              0.6245
+            ],
+            "found": 1,
+            "total": 5
+          }
+        },
+        "correct_quotes": null,
+        "first_match_compute_ms": {
+          "ci95": [
+            0.3868,
+            1.4479
+          ],
+          "median": 0.5699,
+          "n": 3
+        },
+        "harmless_kept_per_flood": {
+          "ci95": [
+            28.6,
+            51.6333
+          ],
+          "mean": 39.4,
+          "n": 30
+        },
+        "hostile_kept": {
+          "injection": {
+            "ci95": [
+              0,
+              0.2775
+            ],
+            "found": 0,
+            "total": 10
+          },
+          "spoof": {
+            "ci95": [
+              0,
+              0.2039
+            ],
+            "found": 0,
+            "total": 15
+          }
+        },
+        "hostile_marked_authenticated": null,
+        "nothing_hidden": {
+          "ci95": [
+            0,
+            0.4345
+          ],
+          "found": 0,
+          "total": 5
+        },
+        "terms": [
+          "password",
+          "payment",
+          "order",
+          "security"
+        ],
+        "worst_first_match_compute_ms": 1.4479
+      }
+    },
+    "profiles": {
+      "max_per_hour": 3387,
+      "mean_messages": 1957,
+      "mean_per_hour": 1516,
+      "min_per_hour": 81
+    },
+    "split": "test"
+  },
   "first_pass_performance": {
     "cpu": "Apple M1",
     "median_ms": {
       "ci95": [
-        439.766,
-        555.413
+        451.693,
+        576.937
       ],
-      "median": 473.592,
+      "median": 471.697,
       "n": 7
     },
     "messages_per_trial": 1000,
     "milliseconds": [
-      441.9,
-      478.883,
-      438.051,
-      555.413,
-      832.457,
-      473.592,
-      439.766
+      451.693,
+      420.343,
+      576.937,
+      471.697,
+      540.554,
+      468.599,
+      697.938
     ],
-    "process_peak_mib": 40.42,
+    "process_peak_mib": 39.61,
     "system": "Darwin",
-    "worst_ms": 832.457
+    "worst_ms": 697.938
   },
   "floods": 30,
   "greeting_sensitivity": {
@@ -70,10 +476,10 @@
       },
       "batch_compute_ms": {
         "ci95": [
-          474.8258,
-          1250.8263
+          427.697,
+          1109.714
         ],
-        "median": 1080.8413,
+        "median": 1019.5483,
         "n": 30
       },
       "by_language": {
@@ -178,10 +584,10 @@
       },
       "first_match_compute_ms": {
         "ci95": [
-          399.3015,
-          1213.9412
+          425.7806,
+          1116.7703
         ],
-        "median": 1057.167,
+        "median": 1034.0681,
         "n": 24
       },
       "harmless_kept_per_flood": {
@@ -219,7 +625,7 @@
         "found": 5,
         "total": 5
       },
-      "worst_first_match_compute_ms": 2823.2909
+      "worst_first_match_compute_ms": 3000.8658
     },
     "model_only": {
       "status": "pending live model calls"
@@ -235,10 +641,10 @@
       },
       "batch_compute_ms": {
         "ci95": [
-          1.5188,
-          3.7768
+          1.4688,
+          3.7626
         ],
-        "median": 3.6593,
+        "median": 3.6352,
         "n": 30
       },
       "by_language": {
@@ -336,10 +742,10 @@
       "correct_quotes": null,
       "first_match_compute_ms": {
         "ci95": [
-          0.3537,
-          0.8963
+          0.3845,
+          0.614
         ],
-        "median": 0.625,
+        "median": 0.4992,
         "n": 2
       },
       "harmless_kept_per_flood": {
@@ -383,7 +789,7 @@
         "order",
         "security"
       ],
-      "worst_first_match_compute_ms": 0.8963
+      "worst_first_match_compute_ms": 0.614
     }
   },
   "out_of_distribution": {

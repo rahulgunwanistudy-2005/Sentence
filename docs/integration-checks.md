@@ -35,3 +35,7 @@ Optional trusted-person notices need a separate send and draft key, `AGENTBOXD_N
 Configure the Deployxa project for Dockerfile builds on port 8000 with `/readyz` as the health endpoint. Add the provider keys in the project vault. In GitHub's production environment, set the scoped `DEPLOYXA_TOKEN` secret and the `DEPLOYXA_PROJECT_ID` and `DEPLOYXA_URL` variables. Run the release workflow after the owner's approval. After the first healthy deployment, enable `DEPLOYXA_AUTO_RELEASE=1` if subsequent passing commits should release automatically.
 
 The job rebuilds and tests the project, exports an allowlisted set of committed files to a fresh directory, deploys that directory, and checks the live commit, HTML response and SSE first-byte spacing. On smoke failure with a previous healthy release, it attempts rollback and rechecks the prior commit. An actual Deployxa rollout and rollback have not been observed.
+
+## Local container evidence
+
+The final local load trial ran the hardening commit in an ARM64 Docker container with a 512 MiB limit. The recorded peak, admission counts and SSE spacing are in [the load result](../eval/container.json). The Docker import, readiness, frontend, and production-style event stream passed locally. Deployxa proxy and rollback remain live-account checks.
