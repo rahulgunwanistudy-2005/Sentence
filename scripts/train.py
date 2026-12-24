@@ -4,11 +4,11 @@ import json
 import math
 import random
 from collections import defaultdict
-from dataclasses import asdict
+from dataclasses import asdict, replace
 from pathlib import Path
 
 from signalkept.engine.classifier import Classifier, features, sigmoid
-from signalkept.engine.fixtures import Split, make_flood
+from signalkept.engine.fixtures import GREETINGS, SUBJECTS, Split, benchmark_floods, make_flood
 
 ARTIFACT = Path("signalkept/engine/local-model.json")
 
@@ -18,14 +18,17 @@ def samples(split: Split) -> list[tuple[dict[str, float], int, int]]:
     base = 300 if split == "train" else 600
     for seed in range(base, base + 90):
         for mail in make_flood(seed, split, count=144, adversarial=False):
-            key = (
-                mail.subject,
-                mail.body,
-                mail.kind in {"signup", "newsletter"},
-                False,
-                int(mail.is_alert),
-            )
-            items[key] += 1
+            y = int(mail.is_alert)
+            subject = SUBJECTS[mail.language][seed % 3]
+            greeting = GREETINGS[mail.language]
+            body = mail.body.removeprefix(greeting).strip()
+            bulk = mail.kind in {"signup", "newsletter"}
+            # Use shared greetings and generic subjects on both classes. Each
+            # positive also has to be recognizable from the event line alone.
+            rendered = f"{greeting}\n\n{body}" if seed % 2 else body
+            items[(subject, rendered, bulk, False, y)] += 1
+            if y:
+                items[(subject, greeting, False, False, 0)] += 1
     return [
         (features(subject, body, list_mail, limited), y, count)
         for (subject, body, list_mail, limited, y), count in items.items()
@@ -34,6 +37,33 @@ def samples(split: Split) -> list[tuple[dict[str, float], int, int]]:
 
 def logit(row: dict[str, float], weights: dict[str, float], bias: float) -> float:
     return bias + sum(weights.get(key, 0.0) * value for key, value in row.items())
+
+
+def tune_review_threshold(classifier: Classifier) -> Classifier:
+    known: dict[tuple[str, str, bool, bool], float] = {}
+    alerts: list[float] = []
+    benign: list[float] = []
+    for flood in benchmark_floods("dev"):
+        for item in flood:
+            if item.kind in {"injection", "spoof"}:
+                continue
+            key = (item.subject, item.body, item.kind in {"signup", "newsletter"}, False)
+            if key not in known:
+                known[key] = classifier.score(*key)
+            (alerts if item.is_alert else benign).append(known[key])
+    thresholds = sorted({classifier.review_threshold, 0.015, 0.025, 0.04, 0.08, 0.15, 0.25, 0.35})
+    search = [
+        (sum(x < value for x in alerts), sum(x >= value for x in benign), value)
+        for value in thresholds
+    ]
+    feasible = [entry for entry in search if entry[0] <= len(alerts) * 0.05]
+    if feasible:
+        _, _, threshold = min(
+            feasible, key=lambda candidate: (candidate[1], candidate[0], candidate[2])
+        )
+    else:
+        _, _, threshold = min(search)
+    return replace(classifier, review_threshold=threshold)
 
 
 def train() -> Classifier:
@@ -66,7 +96,9 @@ def train() -> Classifier:
         slope = max(0.2, slope - 0.35 * d_slope)
         offset -= 0.35 * d_offset
     positive = sorted(sigmoid(x * slope + offset) for x, y, _ in calibration if y)
-    review = max(0.005, min(0.4, positive[0] * 0.9))
+    # Aim to retain at least 95% of calibration alert variants. A single weak
+    # variant should not force every low-score personal note into review.
+    review = max(0.005, min(0.4, positive[int(len(positive) * 0.05)] * 0.9))
     result = Classifier(
         {key: round(value, 7) for key, value in sorted(weights.items()) if abs(value) >= 0.0005},
         round(bias, 7),
@@ -76,7 +108,7 @@ def train() -> Classifier:
         0.68,
     )
     print(f"Trained on {len(training)} text variants, calibrated on {len(calibration)} variants.")
-    return result
+    return tune_review_threshold(result)
 
 
 if __name__ == "__main__":

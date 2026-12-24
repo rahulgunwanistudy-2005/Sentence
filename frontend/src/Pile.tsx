@@ -55,7 +55,7 @@ export default function Pile(
       <div className="section-top">
         <div>
           <h2 id="pile-title">{status === 'aside' ? 'The set-aside pile' : 'Messages to check'}</h2>
-          <p>Read a subject, the original line and why it landed here.</p>
+          <p>Setting mail aside leaves the originals where they are. Open a row to see why it landed here.</p>
         </div>
         <label className="search-label">
           Search messages

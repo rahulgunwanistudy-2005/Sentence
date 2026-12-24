@@ -1,3 +1,4 @@
+import asyncio
 from collections.abc import Mapping
 from dataclasses import dataclass
 from typing import Any
@@ -90,22 +91,36 @@ class Agentboxd:
                     raise ValueError("Agentboxd original exceeds batch limit.")
             return bytes(raw)
 
-    async def collect(
-        self,
-        inbox_id: str,
-    ) -> tuple[Received, frozenset[str]]:
-        response = await self.http.get(
-            f"inboxes/{quote(inbox_id, safe='')}/messages",
-            params={"direction": "inbound", "limit": SERVICE_BATCHES},
-            headers=self._headers(self.read_key),
-        )
-        response.raise_for_status()
-        body = response.json()
-        originals: list[Input] = []
-        processed: set[str] = set()
+    async def _inbound(self, inbox: str) -> tuple[list[dict[str, Any]], bool]:
+        cursor: str | None = None
+        records: dict[str, dict[str, Any]] = {}
+        for _ in range(SERVICE_BATCHES):
+            params: dict[str, str | int] = {"direction": "inbound", "limit": SERVICE_BATCHES}
+            if cursor:
+                params["cursor"] = cursor
+            response = await self.http.get(
+                f"inboxes/{quote(inbox, safe='')}/messages",
+                params=params,
+                headers=self._headers(self.read_key),
+            )
+            response.raise_for_status()
+            body = response.json()
+            for record in body.get("data", []):
+                records.setdefault(str(record["id"]), record)
+            next_cursor = body.get("next_cursor")
+            if not next_cursor:
+                return list(records.values())[:SERVICE_BATCHES], len(records) > SERVICE_BATCHES
+            if next_cursor == cursor or len(records) >= SERVICE_BATCHES:
+                break
+            cursor = next_cursor
+        return list(records.values())[:SERVICE_BATCHES], True
+
+    async def collect(self, inbox_id: str) -> Received:
+        records, omitted = await self._inbound(inbox_id)
+        originals: dict[bytes, Input] = {}
+        processed: list[str] = []
         held = size = 0
-        omitted = bool(body.get("next_cursor"))
-        for record in body.get("data", []):
+        for record in records:
             if record.get("withheld"):
                 held += 1
                 continue
@@ -115,24 +130,31 @@ class Agentboxd:
                 if raw is None:
                     held += 1
                     continue
-                extracted = unpack_eml(raw)
+                extracted = await asyncio.to_thread(unpack_eml, raw)
             except (ValueError, RecursionError):
                 omitted = True
                 continue
             if not extracted:
                 omitted = True
                 continue
+            fully_read = True
             for original in extracted:
-                if len(original) > 512_000 or size + len(original) > MAX_BATCH_BYTES:
-                    omitted = True
+                if original in originals:
                     continue
-                if len(originals) >= MAX_MESSAGES:
+                if (
+                    not original
+                    or len(original) > 512_000
+                    or size + len(original) > MAX_BATCH_BYTES
+                    or len(originals) >= MAX_MESSAGES
+                ):
                     omitted = True
-                    break
-                originals.append(Input(original))
+                    fully_read = False
+                    continue
+                originals[original] = Input(original)
                 size += len(original)
-            processed.add(message_id)
-        return Received(tuple(originals), held, omitted), frozenset(processed)
+            if fully_read:
+                processed.append(message_id)
+        return Received(tuple(originals.values()), held, omitted, tuple(processed))
 
     async def draft(
         self,

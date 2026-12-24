@@ -80,6 +80,11 @@ export interface Report {
   floods: number
   messages: number
   modes: Record<string, ModeReport>
+  final_test?: Pick<Report, 'split' | 'floods' | 'messages' | 'modes'>
+  greeting_sensitivity?: Record<string, Interval>
+  out_of_distribution?: { mails_read: number; local_kept: Interval; swiss_kept: Interval }
+  first_pass_performance?: { cpu: string; messages_per_trial: number; median_ms: Estimate; worst_ms: number }
+  browser_performance?: { viewports: Record<string, { n: number; median_ms: number; worst_ms: number }> }
 }
 
 export interface ListResult {

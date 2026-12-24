@@ -1,0 +1,24 @@
+{
+  "system": "Darwin",
+  "cpu": "Apple M1",
+  "messages_per_trial": 1000,
+  "milliseconds": [
+    441.9,
+    478.883,
+    438.051,
+    555.413,
+    832.457,
+    473.592,
+    439.766
+  ],
+  "median_ms": {
+    "median": 473.592,
+    "n": 7,
+    "ci95": [
+      439.766,
+      555.413
+    ]
+  },
+  "worst_ms": 832.457,
+  "process_peak_mib": 40.42
+}

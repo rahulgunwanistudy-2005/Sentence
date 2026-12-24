@@ -42,3 +42,13 @@ build:
 
 test-web: build
 	npm --prefix frontend run test
+
+.PHONY: eval-model eval-final measure
+eval-model:
+	$(PY) -m scripts.evaluate_models
+
+eval-final:
+	$(PY) -m scripts.evaluate --final
+
+measure:
+	$(PY) -m scripts.measure

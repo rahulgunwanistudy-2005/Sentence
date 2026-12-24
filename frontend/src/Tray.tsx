@@ -16,7 +16,7 @@ const MailField = memo(function MailField({ count, cleared }: { count: number; c
 
 function senderLabel(item: MailRow, fictional: boolean): string {
   if (item.authentication === 'aligned') {
-    return fictional ? 'Synthetic sender verified' : 'Sender verified'
+    return fictional ? 'Simulated sender verification' : 'Sender verified'
   }
   if (item.authentication === 'failed') return 'Sender verification failed'
   return 'Sender unconfirmed'
@@ -54,7 +54,7 @@ function modeText(snapshot: Snapshot): string {
 
 interface TrayProps {
   snapshot: Snapshot | null
-  count: number
+  count: number | null
   pending: boolean
   onPile: (status: 'aside' | 'review') => void
   onRefresh: () => void
@@ -69,7 +69,7 @@ export default function Tray({ snapshot, count, pending, onPile, onRefresh }: Tr
   const current = snapshot?.count ?? count
   const few = snapshot?.highlights ?? []
   const challenge = snapshot?.source === 'custom' && done
-  let label = 'Ready to read'
+  let label = current === null ? 'Loading the fictional inbox' : 'Ready to read'
   if (pending || snapshot?.phase === 'queued') label = 'Rescue queued'
   if (snapshot?.phase === 'reading') label = 'Reading the inbox'
   if (snapshot?.phase === 'model') label = 'Still checking likely alerts'
@@ -89,13 +89,13 @@ export default function Tray({ snapshot, count, pending, onPile, onRefresh }: Tr
       <div className="tray-head">
         <div className="tray-label"><span className="mail-symbol" aria-hidden="true" /> Inbox</div>
         <strong className="tray-count" data-demo="inbox-count">
-          {reporting ? snapshot.matched : current}
-          <small>{reporting ? ' for review' : ' emails'}</small>
+          {reporting ? snapshot.matched : current ?? '…'}
+          {current !== null && <small>{reporting ? ' for review' : ' emails'}</small>}
         </strong>
       </div>
 
       <div className="tray-stage">
-        <MailField count={isWaiting ? 0 : current} cleared={Boolean(reporting || broken || isWaiting)} />
+        <MailField count={isWaiting ? 0 : current ?? 0} cleared={Boolean(reporting || broken || isWaiting)} />
         {reporting && (
           <div className="result" data-demo="rescue-result">
             <div className="result-heading">
@@ -132,8 +132,9 @@ export default function Tray({ snapshot, count, pending, onPile, onRefresh }: Tr
             {done && (
               <div className="next-step">
                 <strong>Check directly</strong>
-                <p>Open your bank’s app or call the number on your card. Check recent activity.
-                  Change any password you think someone else used.</p>
+                <p>Open the relevant account in its official app or website and check recent activity.
+                  For bank activity, use the number on your card. Change any password you think
+                  someone else used.</p>
               </div>
             )}
             {range && (

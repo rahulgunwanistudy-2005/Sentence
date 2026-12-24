@@ -1,4 +1,4 @@
-# Development misses
+# Dev misses
 
 ## Swiss keyword baseline
 
@@ -35,4 +35,4 @@
 
 ## Local classifier
 
-- `dev-909-1687` (es, credential). Looks like a request to reset a password.
+- `dev-912-1077` (fr, transfer). Little evidence of an account change.

@@ -1,0 +1,25 @@
+{
+  "source": "https://spamassassin.apache.org/old/publiccorpus/20030228_hard_ham.tar.bz2",
+  "terms": "https://spamassassin.apache.org/old/publiccorpus/readme.html",
+  "sha256": "ce2ce67880643dbde65ea7f85bffbfe4417349c4bd80b6b0de56262ae6b0a9c9",
+  "corpus": "20030228_hard_ham",
+  "metric": "Reviewed proportion of public ham; the corpus has no alert annotations.",
+  "mails_read": 250,
+  "mails_omitted": 0,
+  "swiss_kept": {
+    "found": 114,
+    "total": 250,
+    "ci95": [
+      0.3954,
+      0.5179
+    ]
+  },
+  "local_kept": {
+    "found": 101,
+    "total": 250,
+    "ci95": [
+      0.3451,
+      0.4658
+    ]
+  }
+}

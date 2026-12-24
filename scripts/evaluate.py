@@ -8,17 +8,26 @@ import random
 import statistics
 import time
 from collections import defaultdict
+from dataclasses import replace
 from pathlib import Path
 from typing import Any
 
 from signalkept.adapters.local import ARTIFACT, load_classifier
 from signalkept.engine.baseline import SWISS_WORDS, swiss_keywords
-from signalkept.engine.fixtures import DEMO_RECEIVER, PROFILES, Fixture, Split, benchmark_floods
+from signalkept.engine.fixtures import (
+    DEMO_RECEIVER,
+    GREETINGS,
+    PROFILES,
+    Fixture,
+    Split,
+    benchmark_floods,
+)
 from signalkept.engine.mail import parse_message
 from signalkept.engine.rank import local_read
 
 RESULTS = Path("eval")
 MANIFEST = RESULTS / "test-manifest.json"
+FINAL = RESULTS / "final-test.json"
 
 
 def wilson(success: int, total: int) -> dict[str, object]:
@@ -80,6 +89,7 @@ def evaluate(
     classifier = load_classifier() if mode == "local" else None
     durations: list[float] = []
     verified_hostile = 0
+    proof_lines = 0
     successes: list[bool] = []
     empty: list[bool] = []
     false_counts: list[float] = []
@@ -110,6 +120,16 @@ def evaluate(
                 fixture = id_map[ranked.mail.id]
                 if ranked.status != "aside":
                     kept.add(fixture.identifier)
+                    if fixture.is_alert:
+                        original = next(
+                            (
+                                line.strip()
+                                for line in reversed(fixture.body.splitlines())
+                                if line.strip()
+                            ),
+                            "",
+                        )
+                        proof_lines += ranked.quote == original
                 explanations[fixture.identifier] = ranked.reason
                 if fixture.kind in {"spoof", "injection"}:
                     verified_hostile += ranked.mail.authentication.status == "aligned"
@@ -148,6 +168,7 @@ def evaluate(
 
     return {
         "alerts": wilson(sum(successes), len(successes)),
+        "correct_quotes": wilson(proof_lines, sum(successes)) if classifier else None,
         "by_language": rates(by_language),
         "by_type": rates(by_type),
         "nothing_hidden": wilson(sum(empty), len(empty)),
@@ -160,6 +181,27 @@ def evaluate(
     }, misses
 
 
+def greeting_sensitivity(floods: list[list[Fixture]]) -> dict[str, object]:
+    classifier = load_classifier()
+    counts = {"original": 0, "greeting_removed": 0, "greeting_only": 0}
+    total = 0
+    for flood in floods:
+        for item in flood:
+            if not item.is_alert:
+                continue
+            total += 1
+            mail = parse_message(item.raw(), receiving_server=DEMO_RECEIVER)
+            greeting = GREETINGS[item.language]
+            variants = {
+                "original": mail,
+                "greeting_removed": replace(mail, body=mail.body.removeprefix(greeting).strip()),
+                "greeting_only": replace(mail, subject="A note", body=greeting),
+            }
+            for name, variant in variants.items():
+                counts[name] += classifier.probability(variant) >= classifier.review_threshold
+    return {name: wilson(count, total) for name, count in counts.items()}
+
+
 def dump(path: Path, data: dict[str, Any]) -> None:
     path.write_text(json.dumps(data, ensure_ascii=False, indent=2, sort_keys=True) + "\n")
 
@@ -169,6 +211,10 @@ def main() -> None:
     parser.add_argument("--quick", action="store_true")
     parser.add_argument("--freeze", action="store_true")
     parser.add_argument("--require-recall", type=float)
+    parser.add_argument("--final", action="store_true", help="Score the frozen test once.")
+    parser.add_argument(
+        "--reproduction-reason", help="Record why the frozen test is being repeated."
+    )
     args = parser.parse_args()
     if args.freeze:
         if MANIFEST.exists():
@@ -177,7 +223,13 @@ def main() -> None:
         return
     if manifest() != json.loads(MANIFEST.read_text()):
         raise SystemExit("Frozen test data changed.")
-    split: Split = "dev"
+    if args.final and args.quick:
+        raise SystemExit("The final run uses the full frozen set.")
+    if args.final and FINAL.exists() and not args.reproduction_reason:
+        raise SystemExit(
+            "Final test already recorded. Supply a reason for a separate reproduction."
+        )
+    split: Split = "test" if args.final else "dev"
     floods = benchmark_floods(split, quick=args.quick)
     baseline, misses = evaluate(floods, "swiss_keywords")
     local, local_misses = (
@@ -205,14 +257,44 @@ def main() -> None:
         },
     }
     if not args.quick:
-        dump(RESULTS / "results.json", report)
-        (RESULTS / "MISSES.md").write_text(
-            "# Development misses\n\n## Swiss keyword baseline\n\n"
+        report["model_sha256"] = hashlib.sha256(ARTIFACT.read_bytes()).hexdigest()
+        missing = (
+            f"# {split.capitalize()} misses\n\n## Swiss keyword baseline\n\n"
             + ("\n".join(misses) or "None in this run.")
             + "\n\n## Local classifier\n\n"
             + ("\n".join(local_misses) or "None in this run.")
             + "\n"
         )
+        if args.final:
+            path = FINAL if not FINAL.exists() else RESULTS / "final-test-reproduction.json"
+            if args.reproduction_reason:
+                report["reproduction_reason"] = args.reproduction_reason
+            dump(path, report)
+            path.with_suffix(".md").write_text(missing)
+        else:
+            report["greeting_sensitivity"] = greeting_sensitivity(floods)
+            for key, name in (
+                ("final_test", "final-test"),
+                ("out_of_distribution", "ood"),
+                ("first_pass_performance", "performance"),
+                ("browser_performance", "browser"),
+                ("container_load", "container"),
+                ("live_model_comparison", "model-results"),
+            ):
+                evidence = RESULTS / f"{name}.json"
+                if evidence.exists():
+                    report[key] = json.loads(evidence.read_text())
+            dump(RESULTS / "results.json", report)
+            if FINAL.with_suffix(".md").exists():
+                missing += (
+                    "\n"
+                    + "\n".join(
+                        "#" + line if line.startswith("#") else line
+                        for line in FINAL.with_suffix(".md").read_text().splitlines()
+                    )
+                    + "\n"
+                )
+            (RESULTS / "MISSES.md").write_text(missing)
     print(json.dumps(report, ensure_ascii=False, indent=2))
     if args.require_recall is not None:
         alerts = local.get("alerts")

@@ -4,6 +4,7 @@ import argparse
 import io
 import json
 import os
+import re
 import subprocess
 import tarfile
 import tempfile
@@ -80,10 +81,14 @@ def deploy(destination: Path, commit: str) -> None:
         or parsed.username
     ):
         raise SystemExit("Deployxa token, project id, and HTTPS project URL are required.")
+    previous: str | None = None
     try:
-        previous = ready(url).get("commit")
+        old = ready(url)
+        revision = old.get("commit", "")
+        if old.get("status") == "ready" and re.fullmatch(r"[0-9a-f]{40}", revision):
+            previous = revision
     except (OSError, ValueError):
-        previous = None
+        pass
     login = subprocess.run(
         ["deployxa", "login", "--token", token],
         cwd=destination,
@@ -93,27 +98,36 @@ def deploy(destination: Path, commit: str) -> None:
     )
     if login.returncode != 0:
         raise SystemExit("Deployxa CLI authentication failed.")
-    rollout = subprocess.run(
-        ["deployxa", "deploy", project, ".", "--watch"],
-        cwd=destination,
-        check=False,
-        timeout=650,
-    )
-    if rollout.returncode != 0:
-        raise SystemExit("Deployxa did not report a successful rollout.")
+    try:
+        rollout = subprocess.run(
+            ["deployxa", "deploy", project, ".", "--watch"],
+            cwd=destination,
+            check=False,
+            timeout=650,
+        )
+        if rollout.returncode != 0:
+            print("Deployxa watch exited unsuccessfully. Checking the live release.")
+    except subprocess.TimeoutExpired:
+        print("Deployxa watch timed out. Checking the live release.")
     try:
         print(json.dumps(smoke(url, commit)))
     except RuntimeError:
         if previous and previous != commit:
-            rollback = subprocess.run(
-                ["deployxa", "rollback", "previous"],
-                cwd=destination,
-                check=False,
-                timeout=120,
-            )
-            if rollback.returncode == 0:
-                print(json.dumps({"rollback": smoke(url, previous)}))
-        raise SystemExit("The release failed its smoke test. Check the live revision.") from None
+            try:
+                unchanged = ready(url).get("commit") == previous
+            except (OSError, ValueError):
+                unchanged = False
+            if not unchanged:
+                rollback = subprocess.run(
+                    ["deployxa", "rollback", "previous"],
+                    cwd=destination,
+                    check=False,
+                    timeout=120,
+                )
+                if rollback.returncode != 0:
+                    raise SystemExit("Deployxa could not activate the previous release.") from None
+            print(json.dumps({"previous_release": smoke(url, previous)}))
+        raise SystemExit("The new release failed its smoke test.") from None
 
 
 def main() -> None:

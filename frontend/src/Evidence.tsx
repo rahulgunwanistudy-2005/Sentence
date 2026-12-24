@@ -51,7 +51,8 @@ export default function Evidence() {
     return () => controller.abort()
   }, [])
 
-  const local = report?.modes.local
+  const display = report?.final_test ?? report
+  const local = display?.modes.local
   return (
     <section className="detail-panel evidence" aria-labelledby="proof-title" data-demo="evaluation">
       <h1 id="proof-title">How well it works</h1>
@@ -59,10 +60,10 @@ export default function Evidence() {
         “password,” “payment,” “order,” or “security.”</p>
       {error && <p role="alert" className="form-error">{error}</p>}
       {!report && !error && <p role="status">Loading measured results…</p>}
-      {report && (
+      {display && (
         <>
-          <p className="sample">Synthetic {report.split === 'dev' ? 'development' : report.split} set.
-            {' '}{report.floods.toLocaleString()} floods and {report.messages.toLocaleString()} emails.</p>
+          <p className="sample">Synthetic {display.split === 'dev' ? 'development' : 'frozen test'} set.
+            {' '}{display.floods.toLocaleString()} floods and {display.messages.toLocaleString()} emails.</p>
           <div className="table-scroll" tabIndex={0} role="region" aria-label="Benchmark comparison">
             <table>
               <caption>Alerts surfaced, with 95% confidence intervals</caption>
@@ -70,7 +71,7 @@ export default function Evidence() {
                 <th scope="col">95% interval</th>
               </tr></thead>
               <tbody>{modes.map(([key, name]) => {
-                const mode = report.modes[key]
+                const mode = display.modes[key]
                 return (
                   <tr key={key}>
                     <th scope="row">{name}</th>
@@ -94,7 +95,7 @@ export default function Evidence() {
                 <thead><tr><th scope="col">Method</th><th scope="col">Harmless per flood</th>
                   <th scope="col">Empty floods found</th></tr></thead>
                 <tbody>{modes.map(([key, name]) => {
-                  const mode = report.modes[key]
+                  const mode = display.modes[key]
                   return mode?.alerts && (
                     <tr key={key}><th scope="row">{name}</th>
                       <td>{mode.harmless_kept_per_flood?.mean?.toFixed(1) ?? 'Unavailable'}</td>
@@ -108,6 +109,47 @@ export default function Evidence() {
           </details>
           <Breakdown title="Local results by language" values={local?.by_language} />
           <Breakdown title="Local results by alert type" values={local?.by_type} />
+          {report?.greeting_sensitivity && (
+            <details className="breakdown">
+              <summary>Does a generic greeting sway the classifier?</summary>
+              <p>We repeated the synthetic development checks after removing the generic opening
+                greeting. We also measured whether the greeting alone would be kept.</p>
+              <dl className="results-list">
+                {[
+                  ['original', 'Original alert'],
+                  ['greeting_removed', 'Greeting removed'],
+                  ['greeting_only', 'Greeting alone'],
+                ].map(([key, label]) => {
+                  const rate = key ? report.greeting_sensitivity?.[key] : undefined
+                  return rate && <div key={key}><dt>{label}</dt><dd>{rate.found} of {rate.total}</dd></div>
+                })}
+              </dl>
+            </details>
+          )}
+          {report?.out_of_distribution && (
+            <details className="breakdown">
+              <summary>Check on unrelated public mail</summary>
+              <p>In the SpamAssassin hard-ham corpus, SignalKept kept
+                {' '}{report.out_of_distribution.local_kept.found} of {report.out_of_distribution.mails_read}.
+                The keyword search kept {report.out_of_distribution.swiss_kept.found}.
+                The corpus does not label account alerts.</p>
+            </details>
+          )}
+          {report?.first_pass_performance && (
+            <details className="breakdown">
+              <summary>Local timing</summary>
+              <p>The first pass on {report.first_pass_performance.messages_per_trial.toLocaleString()} synthetic
+                emails took a median of {Math.round(report.first_pass_performance.median_ms.median ?? 0)} ms
+                {' '}on the {report.first_pass_performance.cpu}
+                {' '}across {report.first_pass_performance.median_ms.n} runs.</p>
+              {report.browser_performance && <dl className="results-list">
+                {Object.entries(report.browser_performance.viewports).map(([key, run]) => (
+                  <div key={key}><dt>{key === 'desktop' ? 'Desktop Chrome' : '360 px emulation'}</dt>
+                    <dd>{run.median_ms} ms median, {run.worst_ms} ms worst ({run.n} runs)</dd></div>
+                ))}
+              </dl>}
+            </details>
+          )}
           {misses && <details className="breakdown"><summary>Every benchmark miss</summary>
             <pre className="misses">{misses}</pre></details>}
         </>

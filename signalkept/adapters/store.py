@@ -1,7 +1,7 @@
 import json
 import sqlite3
 import time
-from dataclasses import asdict
+from dataclasses import asdict, replace
 from pathlib import Path
 
 from signalkept.application.rescue import Row, Snapshot
@@ -31,6 +31,10 @@ class SQLiteRescues:
             );
             CREATE TABLE IF NOT EXISTS notice (
                 id TEXT PRIMARY KEY, until REAL NOT NULL, result TEXT NOT NULL
+            );
+            CREATE TABLE IF NOT EXISTS inbound (
+                session TEXT NOT NULL, message TEXT NOT NULL, tries INTEGER NOT NULL DEFAULT 0,
+                due REAL NOT NULL, PRIMARY KEY(session, message)
             );
         """)
 
@@ -82,6 +86,7 @@ class SQLiteRescues:
         session: str,
         snapshot: Snapshot,
         result: tuple[Row, ...] | None = None,
+        accepted: tuple[str, ...] = (),
     ) -> None:
         data = json.dumps(asdict(snapshot), ensure_ascii=False)
         with self.db:
@@ -99,6 +104,45 @@ class SQLiteRescues:
                         session,
                     ),
                 )
+
+            if accepted:
+                self.db.executemany(
+                    "INSERT OR REPLACE INTO notice VALUES (?, ?, ?)",
+                    [
+                        (f"received:{session}:{message}", time.time() + TTL, '{"read":"true"}')
+                        for message in accepted
+                    ],
+                )
+                self.db.executemany(
+                    "DELETE FROM inbound WHERE session=? AND message=?",
+                    [(session, message) for message in accepted],
+                )
+
+    def register_inbound(self, session: str, message: str) -> None:
+        if self.notice(f"received:{session}:{message}"):
+            return
+        with self.db:
+            self.db.execute(
+                "INSERT INTO inbound(session, message, due) VALUES (?, ?, ?) "
+                "ON CONFLICT(session, message) DO UPDATE SET due=excluded.due, tries=0",
+                (session, message, time.time()),
+            )
+
+    def due_inboxes(self) -> list[tuple[str, str, Snapshot]]:
+        ready = self.db.execute(
+            "SELECT DISTINCT rescue.id, rescue.inbox, rescue.snapshot FROM rescue "
+            "JOIN inbound ON rescue.id=inbound.session "
+            "WHERE inbound.due<=? AND inbound.tries<10 AND rescue.until>? LIMIT 12",
+            (time.time(), time.time()),
+        )
+        return [(row["id"], row["inbox"], self._snapshot(row["snapshot"])) for row in ready]
+
+    def defer_inbound(self, session: str) -> None:
+        with self.db:
+            self.db.execute(
+                "UPDATE inbound SET tries=tries+1, due=?+min(600,15*(1<<tries)) WHERE session=?",
+                (time.time(), session),
+            )
 
     def get(self, session: str) -> tuple[int, Snapshot] | None:
         row = self.db.execute(
@@ -148,14 +192,13 @@ class SQLiteRescues:
             self.db.execute("DELETE FROM rescue WHERE until<=?", (now,))
             self.db.execute("DELETE FROM decision WHERE until<=?", (now,))
             self.db.execute("DELETE FROM notice WHERE until<=?", (now,))
+            self.db.execute("DELETE FROM inbound WHERE session NOT IN (SELECT id FROM rescue)")
         self.db.execute("PRAGMA wal_checkpoint(TRUNCATE)")
 
     def recover(self) -> None:
         for row in self.db.execute("SELECT id, snapshot FROM rescue WHERE until>?", (time.time(),)):
             snapshot = self._snapshot(row["snapshot"])
             if snapshot.phase in {"queued", "reading", "model"}:
-                from dataclasses import replace
-
                 self.save(
                     row["id"],
                     replace(

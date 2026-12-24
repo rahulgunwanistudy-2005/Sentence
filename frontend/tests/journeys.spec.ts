@@ -33,7 +33,7 @@ test('reads the synthetic flood, reveals the original line, and searches the pil
   await page.keyboard.press('Enter')
 
   await expect(page.getByTestId('verbatim')).toHaveText('Your bank transfer was approved.')
-  await expect(page.getByText('Synthetic sender verified')).toBeVisible()
+  await expect(page.getByText('Simulated sender verification')).toBeVisible()
   await expect(page.getByTestId('inbox-count')).toHaveText('1 for review')
   await expect(page.getByTestId('open-pile')).toHaveText('Review 599 set aside')
   await capture(page, info, 'found')
@@ -76,6 +76,9 @@ test('runs a fictional challenge and shows its actual result', async ({ page }, 
   await page.getByTestId('challenge-submit').click()
   await expect(page.getByTestId('challenge-result')).toContainText('Gemini did not check that message')
   await expect(page.getByTestId('challenge-result')).toContainText(/surfaced|stayed in the pile/)
+  await page.evaluate(() => { window.location.hash = `rescue/${'b'.repeat(32)}` })
+  await expect(page.getByRole('alert')).toHaveText('This rescue link is missing or has expired.')
+  await expect(page.getByTestId('challenge-result')).toHaveCount(0)
 })
 
 test('uploads an original and exposes the measured evidence', async ({ page }, info) => {
@@ -97,7 +100,7 @@ test('uploads an original and exposes the measured evidence', async ({ page }, i
   await page.getByRole('link', { name: 'How well it works' }).click()
   await expect(page.getByRole('table')).toBeVisible()
   const file = await (await page.request.get('/api/evaluation')).json()
-  const baseline = file.modes.swiss_keywords.alerts
+  const baseline = (file.final_test ?? file).modes.swiss_keywords.alerts
   await expect(page.getByRole('row', { name: /Swiss keyword/ }))
     .toContainText(`${baseline.found} of ${baseline.total}`)
   await axe(page)

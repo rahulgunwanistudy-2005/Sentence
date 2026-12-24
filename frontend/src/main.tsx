@@ -28,9 +28,11 @@ function App() {
   const initial = getLocation()
   const [screen, setScreen] = useState<Screen>(initial.screen)
   const [session, setSession] = useState<string | null>(initial.session)
+  const currentSession = useRef<string | null>(initial.session)
   const [snapshot, setSnapshot] = useState<Snapshot | null>(null)
   const [config, setConfig] = useState<Config | null>(null)
-  const [previewCount, setPreviewCount] = useState(0)
+  const [configError, setConfigError] = useState(false)
+  const [previewCount, setPreviewCount] = useState<number | null>(null)
   const [error, setError] = useState('')
   const [pending, setPending] = useState(false)
   const [reconnect, setReconnect] = useState(0)
@@ -43,13 +45,22 @@ function App() {
   useEffect(() => {
     const controller = new AbortController()
     const options = { signal: controller.signal }
-    void read<Config>('/api/config', options).then(setConfig).catch(() => {})
+    void read<Config>('/api/config', options).then(setConfig).catch(() => {
+      if (!controller.signal.aborted) setConfigError(true)
+    })
     void read<{ count: number }>('/api/replay-preview', options)
       .then((preview) => setPreviewCount(preview.count)).catch(() => {})
     function navigate() {
       const target = getLocation()
       setScreen(target.screen)
-      if (target.session) setSession(target.session)
+      if (target.session && target.session !== currentSession.current) {
+        currentSession.current = target.session
+        setSnapshot(null)
+        setPile(null)
+        setCopyStatus('')
+        setShowLink(false)
+        setSession(target.session)
+      }
       setError('')
     }
     window.addEventListener('hashchange', navigate)
@@ -65,6 +76,7 @@ function App() {
     const controller = new AbortController()
     const stream = new EventSource(`${path}/events`)
     stream.addEventListener('rescue', (event: MessageEvent<string>) => {
+      if (currentSession.current !== session) return
       const latest = JSON.parse(event.data) as Snapshot
       setSnapshot(latest)
       setPending(false)
@@ -73,6 +85,7 @@ function App() {
     stream.onerror = () => {
       stream.close()
       void read<Snapshot>(path, { signal: controller.signal }).then((latest) => {
+        if (currentSession.current !== session) return
         setSnapshot(latest)
         setPending(false)
         if (latest.phase !== 'done' && latest.phase !== 'error') {
@@ -81,7 +94,7 @@ function App() {
           }, 1200)
         }
       }).catch((failure: unknown) => {
-        if (!controller.signal.aborted) {
+        if (!controller.signal.aborted && currentSession.current === session) {
           setError(appError(failure))
           setPending(false)
         }
@@ -103,6 +116,7 @@ function App() {
     setPile(null)
     setCopyStatus('')
     setShowLink(false)
+    currentSession.current = reference.id
     setSession(reference.id)
     setPending(true)
     if (!keepReplay) {
@@ -179,7 +193,7 @@ function App() {
           <>
             <section className="workbench" data-demo="opening">
               <div className={`opening${active?.phase === 'done' ? ' is-finished' : ''}`}>
-                <p className="source-label"><span aria-hidden="true" />Synthetic replay</p>
+                <p className="source-label"><span aria-hidden="true" />Fictional replay</p>
                 <h1>600 emails.<br />One that<br className="desktop-break" /> matters.</h1>
                 <p className="lede">Find the real alert buried in a flood of sign-up emails.</p>
                 <button className={active?.phase === 'done' ? 'outline-button' : 'primary-button'} type="button" data-demo="start-replay" aria-disabled={busy}
@@ -204,8 +218,8 @@ function App() {
           </>
         )}
 
-        {screen === 'inbox' && <MyInbox config={config} onAccept={accept} />}
-        {screen === 'challenge' && <Challenge config={config} onAccept={accept} />}
+        {screen === 'inbox' && <MyInbox config={config} configError={configError} onAccept={accept} />}
+        {screen === 'challenge' && <Challenge config={config} configError={configError} onAccept={accept} />}
         {screen === 'evidence' && <Evidence />}
         {isSession && (
           <section className="private-rescue" data-demo="private-rescue">

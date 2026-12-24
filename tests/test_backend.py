@@ -141,13 +141,13 @@ def test_agentboxd_read_contract_with_synthetic_forward() -> None:
 
     async def run() -> None:
         provider = Agentboxd("read", transport=httpx.MockTransport(transport))
-        result, processed = await provider.collect("test")
+        result = await provider.collect("test")
         await provider.close()
         assert result.held == 1
         assert len(result.messages) == 1
         assert b"Subject: Synthetic original" in result.messages[0].blob
         assert result.messages[0].receiver is None
-        assert processed == {"new"}
+        assert result.accepted == ("new",)
 
     asyncio.run(run())
 
@@ -170,3 +170,19 @@ def test_agentboxd_raw_signature_checks_and_event_shapes() -> None:
             "data": {"inbox_id": "a", "message_id": "b"},
         }
     ) == ("a", "b")
+
+
+def test_inbound_receipts_survive_restart_and_finish_with_result(tmp_path) -> None:
+    path = str(tmp_path / "rescue.sqlite")
+    store = SQLiteRescues(path)
+    initial = Snapshot("rescue", phase="waiting")
+    store.create("session", initial, inbox="inbox")
+    store.register_inbound("session", "message")
+    store.db.close()
+    reopened = SQLiteRescues(path)
+    assert reopened.due_inboxes() == [("session", "inbox", initial)]
+    reopened.save("session", Snapshot("rescue", phase="done"), (), ("message",))
+    reopened.register_inbound("session", "message")
+    assert not reopened.due_inboxes()
+    assert reopened.notice("received:session:message") == {"read": "true"}
+    reopened.db.close()

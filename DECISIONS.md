@@ -36,3 +36,11 @@
 - Use one tiny inbox mark per message in the 600-message replay. Animate a single layer as server results replace the inbox with the messages that remain. Keep the marks decorative to assistive technology and announce the count and result separately.
 - Use a condensed display face and a readable body face, with one blue tray and an amber treatment for failed sender authentication. The result includes actionable account guidance and a route back to the searchable pile. Record the three desktop and mobile review rounds in `docs/design/`.
 - Use a Vite production bundle served by FastAPI. The release job runs the checks again and uploads a clean, allowlisted archive of the checked Git revision. The clean export holds a commit stamp, and the smoke test checks both readiness and separate SSE delivery. Production auto-release is opt-in and the first public deploy requires the owner's approval.
+
+## Phase 5 · Review and validation
+
+- Address the independent reviewers' findings before the frozen test. Train with generic subjects and greetings shared across labels, fit probability calibration on held training families, and select the review cutoff on development to balance recall and the number of harmless messages retained.
+- Measure sensitivity with the greeting stripped and the greeting alone. Both are development diagnostics. Score the committed test once and keep its miss log separate. Record a later reproduction separately and include the reason.
+- Add an offline hard-ham check. Its spam labels cannot establish alert recall or confirm that every retained message was harmless.
+- Store signed Agentboxd event receipts before acknowledging delivery. A successful rescue write consumes the receipts for fully ingested messages. Retry an unread receipt within bounded backoff and retain the explicit manual refresh action.
+- Enable an opt-in live comparison on a fixed synthetic cohort. Until real API calls and calibration are recorded, publish the missing model metrics as pending.

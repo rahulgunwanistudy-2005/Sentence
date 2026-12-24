@@ -9,6 +9,7 @@ import time
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager, suppress
 from dataclasses import asdict
+from functools import lru_cache
 from pathlib import Path
 from typing import Annotated, Literal
 from urllib.parse import urlsplit
@@ -80,38 +81,41 @@ class Runtime:
         self.rescue_enabled = bool(self.agent and create_key)
 
     async def sweep(self) -> None:
+        next_expiry = time.monotonic() + 60
         while True:
-            await asyncio.sleep(60)
-            self.store.expire()
+            for session, inbox, snapshot in self.store.due_inboxes():
+                with suppress(HTTPException):
+                    collect(self, session, snapshot, inbox)
+            if time.monotonic() >= next_expiry:
+                self.store.expire()
+                next_expiry = time.monotonic() + 60
+            await asyncio.sleep(4)
 
 
-def create_app(db_path: str | None = None) -> FastAPI:
-    @asynccontextmanager
-    async def lifespan(application: FastAPI) -> AsyncIterator[None]:
-        logging.getLogger("signalkept").setLevel(logging.INFO)
-        path = db_path or os.getenv("SIGNALKEPT_DB", str(ROOT / "data" / "signalkept.sqlite"))
-        active = Runtime(path)
-        application.state.runtime = active
-        active.queue.start()
-        sweep = asyncio.create_task(active.sweep())
-        try:
-            yield
-        finally:
-            sweep.cancel()
-            with suppress(asyncio.CancelledError):
-                await sweep
-            await active.queue.close()
-            if active.model:
-                await active.model.close()
-            if active.agent:
-                await active.agent.close()
-            active.store.expire()
-            active.store.db.close()
-
-    return FastAPI(lifespan=lifespan, docs_url=None, redoc_url=None, openapi_url=None)
+@asynccontextmanager
+async def lifespan(application: FastAPI) -> AsyncIterator[None]:
+    logging.getLogger("signalkept").setLevel(logging.INFO)
+    path = os.getenv("SIGNALKEPT_DB", str(ROOT / "data" / "signalkept.sqlite"))
+    active = Runtime(path)
+    application.state.runtime = active
+    active.queue.start()
+    sweep = asyncio.create_task(active.sweep())
+    try:
+        yield
+    finally:
+        sweep.cancel()
+        with suppress(asyncio.CancelledError):
+            await sweep
+        await active.queue.close()
+        if active.model:
+            await active.model.close()
+        if active.agent:
+            await active.agent.close()
+        active.store.expire()
+        active.store.db.close()
 
 
-app = create_app()
+app = FastAPI(lifespan=lifespan, docs_url=None, redoc_url=None, openapi_url=None)
 
 
 def runtime(request: Request) -> Runtime:
@@ -196,10 +200,15 @@ async def readiness(request: Request) -> dict[str, str]:
     return {"status": "ready", "commit": build_commit()}
 
 
+@lru_cache(maxsize=1)
+def preview_count() -> int:
+    received, _ = replay("one", DEMO_SEED)
+    return len(received.messages)
+
+
 @app.get("/api/replay-preview")
 async def replay_preview() -> dict[str, int]:
-    received, _ = await asyncio.to_thread(replay, "one", DEMO_SEED)
-    return {"count": len(received.messages)}
+    return {"count": await asyncio.to_thread(preview_count)}
 
 
 @app.get("/api/config")
@@ -241,6 +250,7 @@ class ChallengeRequest(BaseModel):
     subject: str = Field(min_length=1, max_length=120, pattern=r"^[^\r\n]+$")
     body: str = Field(min_length=6, max_length=1200)
     consent: Literal[True]
+    use_model: bool = False
 
 
 async def parse_json(request: Request, schema: type[ReplayRequest] | type[ChallengeRequest]):
@@ -278,7 +288,7 @@ async def challenge(request: Request) -> dict[str, str]:
     )
     session = secrets.token_urlsafe(24)
     snapshot = Snapshot("custom", count=len(received.messages))
-    submit(active, session, snapshot, received, target=target, second_pass=True)
+    submit(active, session, snapshot, received, target=target, second_pass=values.use_model)
     active.store.create(session, snapshot)
     return {"id": session}
 
@@ -342,14 +352,12 @@ def collect(active: Runtime, session: str, snapshot: Snapshot, inbox: str) -> No
     async def intake() -> Received:
         if active.agent is None:
             return Received((), omitted=True)
-        received, processed = await active.agent.collect(inbox)
-        for mail in processed:
-            active.store.save_notice(f"received:{session}:{mail}", {"read": "true"})
-        return received
+        return await active.agent.collect(inbox)
 
     clean = Snapshot("rescue", address=snapshot.address)
     try:
         if active.queue.enqueue(session, clean, intake):
+            active.store.defer_inbound(session)
             active.store.save(session, clean)
     except asyncio.QueueFull:
         raise HTTPException(503, "The reader is busy. Try again shortly.") from None
@@ -392,10 +400,10 @@ async def hook(request: Request) -> Response:
         inbox, message = target
         session = active.store.by_inbox(inbox)
         if session and not active.store.notice(f"received:{session}:{message}"):
-            if session in active.queue.active:
-                raise HTTPException(503)
+            active.store.register_inbound(session, message)
             _, snapshot = state(request, session)
-            collect(active, session, snapshot, inbox)
+            with suppress(HTTPException):
+                collect(active, session, snapshot, inbox)
     return Response(status_code=204)
 
 
@@ -461,7 +469,7 @@ async def send_notice(request: Request, session: str) -> dict[str, str]:
         except httpx.HTTPError:
             raise HTTPException(503, "The notice couldn't be sent.") from None
         active.store.save_notice(f"draft:{session}", {**draft, "sent": "yes"})
-    return {"status": "sent"}
+    return {"status": "queued"}
 
 
 @app.get("/api/rescue/{session}")

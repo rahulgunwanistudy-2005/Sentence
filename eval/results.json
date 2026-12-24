@@ -1,9 +1,60 @@
 {
   "computer": "Darwin arm64",
   "dataset": "synthetic",
+  "first_pass_performance": {
+    "cpu": "Apple M1",
+    "median_ms": {
+      "ci95": [
+        439.766,
+        555.413
+      ],
+      "median": 473.592,
+      "n": 7
+    },
+    "messages_per_trial": 1000,
+    "milliseconds": [
+      441.9,
+      478.883,
+      438.051,
+      555.413,
+      832.457,
+      473.592,
+      439.766
+    ],
+    "process_peak_mib": 40.42,
+    "system": "Darwin",
+    "worst_ms": 832.457
+  },
   "floods": 30,
+  "greeting_sensitivity": {
+    "greeting_only": {
+      "ci95": [
+        0,
+        0.1072
+      ],
+      "found": 0,
+      "total": 32
+    },
+    "greeting_removed": {
+      "ci95": [
+        0.8928,
+        1
+      ],
+      "found": 32,
+      "total": 32
+    },
+    "original": {
+      "ci95": [
+        0.8426,
+        0.9945
+      ],
+      "found": 31,
+      "total": 32
+    }
+  },
   "intervals": "Wilson for proportions; seeded bootstrap over floods for means and medians.",
   "messages": 58710,
+  "model_sha256": "7b236e884c2875febfde2e44ce353a13457ae90354cfe4900d1fcec5b1b88f90",
   "modes": {
     "full": {
       "status": "pending live model calls"
@@ -19,10 +70,10 @@
       },
       "batch_compute_ms": {
         "ci95": [
-          406.0271,
-          1037.0385
+          474.8258,
+          1250.8263
         ],
-        "median": 983.5818,
+        "median": 1080.8413,
         "n": 30
       },
       "by_language": {
@@ -44,18 +95,18 @@
         },
         "es": {
           "ci95": [
-            0.4365,
-            0.9699
+            0.6097,
+            1
           ],
-          "found": 5,
+          "found": 6,
           "total": 6
         },
         "fr": {
           "ci95": [
-            0.6457,
-            1
+            0.4869,
+            0.9743
           ],
-          "found": 7,
+          "found": 6,
           "total": 7
         },
         "ja": {
@@ -70,10 +121,10 @@
       "by_type": {
         "credential": {
           "ci95": [
-            0.5291,
-            0.9776
+            0.6756,
+            1
           ],
-          "found": 7,
+          "found": 8,
           "total": 8
         },
         "delivery": {
@@ -110,19 +161,27 @@
         },
         "transfer": {
           "ci95": [
-            0.5655,
-            1
+            0.3755,
+            0.9638
           ],
-          "found": 5,
+          "found": 4,
           "total": 5
         }
       },
+      "correct_quotes": {
+        "ci95": [
+          0.8897,
+          1
+        ],
+        "found": 31,
+        "total": 31
+      },
       "first_match_compute_ms": {
         "ci95": [
-          393.1519,
-          1049.743
+          399.3015,
+          1213.9412
         ],
-        "median": 988.8769,
+        "median": 1057.167,
         "n": 24
       },
       "harmless_kept_per_flood": {
@@ -160,7 +219,7 @@
         "found": 5,
         "total": 5
       },
-      "worst_first_match_compute_ms": 2450.1806
+      "worst_first_match_compute_ms": 2823.2909
     },
     "model_only": {
       "status": "pending live model calls"
@@ -176,10 +235,10 @@
       },
       "batch_compute_ms": {
         "ci95": [
-          1.434,
-          3.6535
+          1.5188,
+          3.7768
         ],
-        "median": 3.5527,
+        "median": 3.6593,
         "n": 30
       },
       "by_language": {
@@ -274,12 +333,13 @@
           "total": 5
         }
       },
+      "correct_quotes": null,
       "first_match_compute_ms": {
         "ci95": [
-          0.1669,
-          0.3157
+          0.3537,
+          0.8963
         ],
-        "median": 0.2413,
+        "median": 0.625,
         "n": 2
       },
       "harmless_kept_per_flood": {
@@ -323,8 +383,33 @@
         "order",
         "security"
       ],
-      "worst_first_match_compute_ms": 0.3157
+      "worst_first_match_compute_ms": 0.8963
     }
+  },
+  "out_of_distribution": {
+    "corpus": "20030228_hard_ham",
+    "local_kept": {
+      "ci95": [
+        0.3451,
+        0.4658
+      ],
+      "found": 101,
+      "total": 250
+    },
+    "mails_omitted": 0,
+    "mails_read": 250,
+    "metric": "Reviewed proportion of public ham; the corpus has no alert annotations.",
+    "sha256": "ce2ce67880643dbde65ea7f85bffbfe4417349c4bd80b6b0de56262ae6b0a9c9",
+    "source": "https://spamassassin.apache.org/old/publiccorpus/20030228_hard_ham.tar.bz2",
+    "swiss_kept": {
+      "ci95": [
+        0.3954,
+        0.5179
+      ],
+      "found": 114,
+      "total": 250
+    },
+    "terms": "https://spamassassin.apache.org/old/publiccorpus/readme.html"
   },
   "profiles": {
     "max_per_hour": 3387,

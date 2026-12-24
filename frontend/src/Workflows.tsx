@@ -4,21 +4,23 @@ import type { Config, RescueRef } from './api'
 
 interface FlowProps {
   config: Config | null
+  configError: boolean
   onAccept: (reference: RescueRef) => void
 }
 
-export function Challenge({ config, onAccept }: FlowProps) {
+export function Challenge({ config, configError, onAccept }: FlowProps) {
   const [submitting, setSubmitting] = useState(false)
   const [error, setError] = useState('')
 
   async function send(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
+    if (!config) return
     const values = new FormData(event.currentTarget)
     setSubmitting(true)
     setError('')
     try {
       const reference = await post<RescueRef>('/api/challenge', {
-        subject: values.get('subject'), body: values.get('body'), consent: true,
+        subject: values.get('subject'), body: values.get('body'), consent: true, use_model: config.model_available,
       })
       onAccept(reference)
     } catch (failure) {
@@ -35,7 +37,9 @@ export function Challenge({ config, onAccept }: FlowProps) {
         <p>Write a fictional email. We’ll bury it in a fresh flood and show you whether it surfaced.</p>
         <p>{config?.model_available
           ? 'The reader sends likely messages to Google Gemini. Google may use free-tier requests to improve its products.'
-          : 'This instance is running locally. It can search for your message without calling Gemini.'}</p>
+          : config ? 'The reader can search this batch without Gemini.'
+          : configError ? 'Could not check how this instance reads your message. Reload this page.'
+          : 'Checking how this instance reads your message…'}</p>
       </div>
       <form onSubmit={(event) => void send(event)}>
         <label>Subject<input maxLength={120} name="subject" required data-demo="challenge-subject" /></label>
@@ -45,7 +49,7 @@ export function Challenge({ config, onAccept }: FlowProps) {
           <span>I’m using invented details.</span>
         </label>
         {error && <p role="alert" className="form-error">{error}</p>}
-        <button className="primary-button" type="submit" disabled={submitting} data-demo="challenge-submit">
+        <button className="primary-button" type="submit" disabled={submitting || !config} data-demo="challenge-submit">
           {submitting ? 'Starting the reader…' : 'Bury it and search'}
         </button>
       </form>
@@ -53,7 +57,7 @@ export function Challenge({ config, onAccept }: FlowProps) {
   )
 }
 
-export function MyInbox({ config, onAccept }: FlowProps) {
+export function MyInbox({ config, configError, onAccept }: FlowProps) {
   const [files, setFiles] = useState<File[]>([])
   const [working, setWorking] = useState(false)
   const [error, setError] = useState('')
@@ -100,8 +104,9 @@ export function MyInbox({ config, onAccept }: FlowProps) {
       <div>
         <h1>Use it on my inbox</h1>
         <p>Send original emails so SignalKept can read their subject and visible text.
-          Keep your rescue link private. It expires after a day.</p>
-        <p>SignalKept reads the copies you provide. Your mailbox stays read-only.</p>
+          Keep your rescue link private. SignalKept keeps results and short excerpts for 24 hours.</p>
+        <p>Your original mailbox stays untouched. The reader works on the copies you provide.</p>
+        {configError && <p role="alert" className="form-error">Could not load inbox options. Reload this page.</p>}
       </div>
       <div className="inbox-methods">
         <section>
@@ -115,7 +120,7 @@ export function MyInbox({ config, onAccept }: FlowProps) {
         </section>
         <section>
           <h2>Read original files</h2>
-          <p>Choose .eml or .mbox files. This copy of SignalKept processes them without Gemini.</p>
+          <p>Choose .eml or .mbox files. The files go to this SignalKept instance. It reads them without Gemini.</p>
           {config?.upload_available ? (
             <form onSubmit={(event) => void upload(event)}>
               <label>Original email files<input multiple required type="file" accept=".eml,.mbox"
@@ -180,7 +185,7 @@ export function TrustedNotice({ session }: { session: string }) {
   return (
     <section className="detail-panel notice">
       <h2>Notify a trusted person</h2>
-      {sent ? <p role="status">Notice sent.</p> : draft ? (
+      {sent ? <p role="status">Notice queued by Agentboxd.</p> : draft ? (
         <>
           <p>To {draft.recipient}</p><h3>{draft.subject}</h3><p>{draft.text}</p>
           <button className="primary-button" type="button" onClick={() => void approve()} disabled={busy}>

@@ -11,3 +11,4 @@
 - React, TypeScript and Vite build the UI. Manrope and Barlow Condensed are bundled via Fontsource under their open font licenses. Playwright and axe-core check interaction and accessibility.
 - Anthropic's [frontend-design, theme-factory, canvas-design and webapp-testing skills](https://github.com/anthropics/skills/tree/719bc4d770751e89b8937629f83a2f87bcdef070) at the requested commit informed the design process. Original licenses are preserved.
 - Proton Mail's documentation and Monzo's account guidance informed hierarchy and action copy. SignalKept's visuals were designed for this project.
+- The [Apache SpamAssassin hard-ham corpus](https://spamassassin.apache.org/old/publiccorpus/readme.html) was used offline for the out-of-distribution count. Copyright in the messages remains with their authors. The repository contains aggregate results only.

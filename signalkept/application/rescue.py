@@ -100,6 +100,7 @@ class Repository(Protocol):
         session: str,
         snapshot: Snapshot,
         result: tuple[Row, ...] | None = None,
+        accepted: tuple[str, ...] = (),
     ) -> None: ...
 
     def cached(self, key: str) -> Judgment | None: ...
@@ -112,6 +113,7 @@ class Received:
     messages: tuple[Input, ...]
     held: int = 0
     omitted: bool = False
+    accepted: tuple[str, ...] = ()
 
 
 @dataclass(order=True, slots=True)
@@ -300,7 +302,11 @@ class RescueQueue:
                     problem=(
                         "Mail is waiting for release in Agentboxd."
                         if intake.held
-                        else "No original email files have arrived yet."
+                        else (
+                            "Some forwarded originals were unavailable or exceeded the batch limit."
+                            if intake.omitted
+                            else "No original email files have arrived yet."
+                        )
                     ),
                 ),
             )
@@ -334,7 +340,7 @@ class RescueQueue:
         )
         if (intake.held or intake.omitted) and snapshot.outcome == "nothing found":
             snapshot = replace(snapshot, outcome="check these")
-        self.repository.save(job.session, snapshot, rows(reading.items))
+        self.repository.save(job.session, snapshot, rows(reading.items), intake.accepted)
         LOG.info(
             json.dumps(
                 {
