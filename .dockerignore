@@ -7,3 +7,9 @@ data
 *.sqlite*
 frontend/node_modules
 frontend/dist
+.claude
+.github
+docs
+tests
+frontend/test-results
+frontend/playwright-report

@@ -1,0 +1,33 @@
+name: Deployxa release
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+concurrency:
+  group: deployxa-production
+  cancel-in-progress: false
+jobs:
+  checks:
+    if: github.event_name == 'workflow_dispatch' || vars.DEPLOYXA_AUTO_RELEASE == '1'
+    uses: ./.github/workflows/ci.yml
+  deploy:
+    needs: checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 19
+    environment: production
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: npm install --global @deployxa/cli@1.0.4
+      - run: python -m scripts.release
+        env:
+          DEPLOYXA_TOKEN: ${{ secrets.DEPLOYXA_TOKEN }}
+          DEPLOYXA_PROJECT_ID: ${{ vars.DEPLOYXA_PROJECT_ID }}
+          DEPLOYXA_URL: ${{ vars.DEPLOYXA_URL }}

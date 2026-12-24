@@ -72,3 +72,16 @@ def event_strength(text: str) -> float:
     if topic:
         return 0.25
     return 0.0
+
+
+_QUOTE_TOPIC = re.compile(
+    r"\b(?:card|payee)\b|tarjeta|carte|karte|kauf|recuperación|beneficiario",
+    re.I,
+)
+_QUOTE_EVENT = re.compile(r"sustituy|remplac|belastet|hinterlegt|added|removed|replaced", re.I)
+
+
+def quote_clues(text: str) -> bool:
+    return bool(
+        _QUOTE_TOPIC.search(text) and (_COMPLETED.search(text) or _QUOTE_EVENT.search(text))
+    )

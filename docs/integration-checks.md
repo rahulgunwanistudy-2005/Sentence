@@ -29,3 +29,9 @@ A loopback probe received both events with a 0.652 second gap. The expected gap 
 For a local rescue address, add a separate `AGENTBOXD_INBOX_KEY` with inbox provisioning scope and a workspace-scoped `AGENTBOXD_READ_KEY` limited to reading the temporary inboxes and mail. Use **Refresh rescue** for local operation. For deployed automatic updates, register an envelope webhook at `/api/hooks/agentboxd` for `message.received`, `message.enriched`, and `message.released`. Set its secret in the host vault.
 
 Optional trusted-person notices need a separate send and draft key, `AGENTBOXD_NOTIFY_INBOX_ID` for a sending inbox, and `AGENTBOXD_NOTIFY_TO` with the approved recipient addresses. Temporary rescue inboxes receive only.
+
+## First deployment
+
+Configure the Deployxa project for Dockerfile builds on port 8000 with `/readyz` as the health endpoint. Add the provider keys in the project vault. In GitHub's production environment, set the scoped `DEPLOYXA_TOKEN` secret and the `DEPLOYXA_PROJECT_ID` and `DEPLOYXA_URL` variables. Run the release workflow after the owner's approval. After the first healthy deployment, enable `DEPLOYXA_AUTO_RELEASE=1` if subsequent passing commits should release automatically.
+
+The job rebuilds and tests the project, exports an allowlisted set of committed files to a fresh directory, deploys that directory, and checks the live commit, HTML response and SSE first-byte spacing. On smoke failure with a previous healthy release, it attempts rollback and rechecks the prior commit. An actual Deployxa rollout and rollback have not been observed.

@@ -33,7 +33,16 @@ from .limits import Visits, body_bytes, upload_files
 ROOT = Path(__file__).resolve().parents[2]
 WEB_DIST = ROOT / "frontend" / "dist"
 SESSION = re.compile(r"^[a-zA-Z0-9_-]{32}$")
-LOG = logging.getLogger("uvicorn.error")
+
+
+def build_commit() -> str:
+    revision = os.getenv("APP_COMMIT")
+    if revision and revision != "unknown":
+        return revision
+    exported = ROOT / "signalkept" / "_release_commit.txt"
+    return exported.read_text().strip() if exported.is_file() else "local"
+
+
 NOTICE_SUBJECT = "Please check in with me"
 NOTICE_BODY = (
     "I'm reviewing a sudden email flood. Please contact me through our usual channel. "
@@ -184,7 +193,13 @@ async def readiness(request: Request) -> dict[str, str]:
     active.store.db.execute("SELECT 1")
     if not active.queue.workers or any(worker.done() for worker in active.queue.workers):
         raise HTTPException(503, "Reader unavailable.")
-    return {"status": "ready", "commit": os.environ.get("APP_COMMIT", "local")}
+    return {"status": "ready", "commit": build_commit()}
+
+
+@app.get("/api/replay-preview")
+async def replay_preview() -> dict[str, int]:
+    received, _ = await asyncio.to_thread(replay, "one", DEMO_SEED)
+    return {"count": len(received.messages)}
 
 
 @app.get("/api/config")
@@ -197,7 +212,7 @@ def config(request: Request) -> dict[str, bool | str]:
         "notification_available": bool(
             active.agent and active.agent.send_key and active.notify_to and active.notify_inbox
         ),
-        "commit": os.getenv("APP_COMMIT", "local"),
+        "commit": build_commit(),
     }
 
 
@@ -515,6 +530,11 @@ async def events(request: Request, session: str) -> StreamingResponse:
 @app.get("/api/evaluation")
 def evaluation() -> FileResponse:
     return FileResponse(ROOT / "eval" / "results.json", media_type="application/json")
+
+
+@app.get("/api/evaluation/misses")
+def evaluation_misses() -> FileResponse:
+    return FileResponse(ROOT / "eval" / "MISSES.md", media_type="text/plain")
 
 
 if (WEB_DIST / "assets").exists():

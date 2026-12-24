@@ -6,7 +6,7 @@ from typing import Literal
 from .classifier import Classifier, normalize
 from .flood import Baseline, Flood, detect
 from .mail import Mail
-from .signals import event_strength, reset_request, signup, suspicious_instruction
+from .signals import event_strength, quote_clues, reset_request, signup, suspicious_instruction
 
 Status = Literal["found", "check", "aside"]
 Outcome = Literal["found", "check these", "nothing found"]
@@ -58,7 +58,13 @@ def candidate_lines(mail: Mail) -> tuple[str, ...]:
     distinct = list(dict.fromkeys(line for line in lines if len(line) <= 440))
     if not distinct and mail.subject:
         distinct = [mail.subject]
-    return tuple(sorted(distinct, key=event_strength, reverse=True)[:8])
+    return tuple(
+        sorted(
+            distinct,
+            key=lambda line: max(event_strength(line), float(quote_clues(line))),
+            reverse=True,
+        )[:8]
+    )
 
 
 def _initial(mail: Mail, score: float, classifier: Classifier, flood: Flood) -> Ranked:

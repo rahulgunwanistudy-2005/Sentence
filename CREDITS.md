@@ -8,3 +8,6 @@
 - [Agentboxd](https://agentboxd.com/docs), [Gemini Decisions](https://aistudio.google.com/docs/decisions-api), [Deployxa](https://deployxa.com/docs/quickstart), and [OpenMotion](https://github.com/nexu-io/openmotion) are the planned service and video integrations. Integration evidence lives in [the check log](docs/integration-checks.md).
 - [Payer and Wüest, *Subscription Bombing: Email Under Attack*](https://hexhive.epfl.ch/publications/files/26CACM.pdf) informs synthetic volume and arrival-rate profiles. No corpus records were used.
 - Agentboxd's Python SDK verifies webhook signatures. HTTPX calls its read, inbox and draft endpoints. Starlette and python-multipart bound and decode uploads. Python's SQLite module stores short-lived sessions.
+- React, TypeScript and Vite build the UI. Manrope and Barlow Condensed are bundled via Fontsource under their open font licenses. Playwright and axe-core check interaction and accessibility.
+- Anthropic's [frontend-design, theme-factory, canvas-design and webapp-testing skills](https://github.com/anthropics/skills/tree/719bc4d770751e89b8937629f83a2f87bcdef070) at the requested commit informed the design process. Original licenses are preserved.
+- Proton Mail's documentation and Monzo's account guidance informed hierarchy and action copy. SignalKept's visuals were designed for this project.

@@ -14,7 +14,9 @@ def replay(
 ) -> tuple[Received, str | None]:
     if custom is not None:
         seed = secrets.randbelow(1_000_000_000)
-    fixtures = make_flood(seed, "demo", scenario=scenario, custom=custom, adversarial=False)
+    fixtures = make_flood(
+        seed, "demo", scenario=scenario, custom=custom, adversarial=scenario == "several"
+    )
     inputs = []
     target = None
     for fixture in fixtures:

@@ -30,3 +30,9 @@
 - Opt-in public challenge text is treated as fictional and is never cached. Synthetic canned replay caches only validated probabilities and candidate indices. Uploaded and forwarded originals use the local engine.
 - Use an inbox-provisioning Agentboxd key separately from the read key. Outbound notices require a separate configured sender and an allowlisted trusted recipient. Explicit approval is tied to the draft content hash.
 - Use signed webhook envelopes and reread current inbox state. A blocked or held attachment remains visible as missing coverage. The test suite uses constructed API fixtures. Live Gmail-forward and proxy checks require the account and approved deployment.
+
+## Phase 4 · Product and release
+
+- Use one tiny inbox mark per message in the 600-message replay. Animate a single layer as server results replace the inbox with the messages that remain. Keep the marks decorative to assistive technology and announce the count and result separately.
+- Use a condensed display face and a readable body face, with one blue tray and an amber treatment for failed sender authentication. The result includes actionable account guidance and a route back to the searchable pile. Record the three desktop and mobile review rounds in `docs/design/`.
+- Use a Vite production bundle served by FastAPI. The release job runs the checks again and uploads a clean, allowlisted archive of the checked Git revision. The clean export holds a commit stamp, and the smoke test checks both readiness and separate SSE delivery. Production auto-release is opt-in and the first public deploy requires the owner's approval.

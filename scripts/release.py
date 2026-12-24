@@ -1,0 +1,133 @@
+"""Deploy a checked-out commit from an allowlisted export and smoke-test it."""
+
+import argparse
+import io
+import json
+import os
+import subprocess
+import tarfile
+import tempfile
+import time
+from pathlib import Path
+from urllib.parse import urlsplit
+from urllib.request import urlopen
+
+from scripts.probes import sse
+
+RELEASE_FILES = (
+    "Dockerfile",
+    ".dockerignore",
+    "pyproject.toml",
+    "uv.lock",
+    "signalkept",
+    "eval/results.json",
+    "eval/MISSES.md",
+    "frontend/index.html",
+    "frontend/package.json",
+    "frontend/package-lock.json",
+    "frontend/tsconfig.json",
+    "frontend/vite.config.ts",
+    "frontend/src",
+)
+
+
+def export(destination: Path) -> str:
+    commit = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
+    archive = subprocess.check_output(["git", "archive", commit, "--", *RELEASE_FILES])
+    with tarfile.open(fileobj=io.BytesIO(archive)) as files:
+        for entry in files.getmembers():
+            if not entry.isfile() and not entry.isdir():
+                raise SystemExit("Unexpected entry in release archive.")
+            if any(part.startswith(".env") for part in Path(entry.name).parts):
+                raise SystemExit("Environment files cannot be in a release archive.")
+        files.extractall(destination, filter="data")
+    (destination / "signalkept" / "_release_commit.txt").write_text(commit + "\n")
+    return commit
+
+
+def ready(url: str) -> dict[str, str]:
+    with urlopen(f"{url}/readyz", timeout=8) as response:
+        return json.load(response)
+
+
+def smoke(url: str, commit: str) -> dict[str, object]:
+    last_error: Exception | None = None
+    for _ in range(8):
+        try:
+            result = ready(url)
+            if result.get("status") != "ready" or result.get("commit") != commit:
+                raise ValueError("Live commit does not match the release.")
+            with urlopen(url, timeout=8) as response:
+                if b"<title>SignalKept" not in response.read(128_000):
+                    raise ValueError("Frontend did not load.")
+            return {**sse(url), "commit": commit, "frontend": "ready"}
+        except (OSError, ValueError, SystemExit) as error:
+            last_error = RuntimeError(type(error).__name__)
+            time.sleep(3)
+    raise RuntimeError("Release smoke check failed.") from last_error
+
+
+def deploy(destination: Path, commit: str) -> None:
+    token = os.getenv("DEPLOYXA_TOKEN")
+    project = os.getenv("DEPLOYXA_PROJECT_ID")
+    url = os.getenv("DEPLOYXA_URL", "").rstrip("/")
+    parsed = urlsplit(url)
+    if (
+        not token
+        or not project
+        or parsed.scheme != "https"
+        or not parsed.hostname
+        or parsed.username
+    ):
+        raise SystemExit("Deployxa token, project id, and HTTPS project URL are required.")
+    try:
+        previous = ready(url).get("commit")
+    except (OSError, ValueError):
+        previous = None
+    login = subprocess.run(
+        ["deployxa", "login", "--token", token],
+        cwd=destination,
+        capture_output=True,
+        check=False,
+        timeout=30,
+    )
+    if login.returncode != 0:
+        raise SystemExit("Deployxa CLI authentication failed.")
+    rollout = subprocess.run(
+        ["deployxa", "deploy", project, ".", "--watch"],
+        cwd=destination,
+        check=False,
+        timeout=650,
+    )
+    if rollout.returncode != 0:
+        raise SystemExit("Deployxa did not report a successful rollout.")
+    try:
+        print(json.dumps(smoke(url, commit)))
+    except RuntimeError:
+        if previous and previous != commit:
+            rollback = subprocess.run(
+                ["deployxa", "rollback", "previous"],
+                cwd=destination,
+                check=False,
+                timeout=120,
+            )
+            if rollback.returncode == 0:
+                print(json.dumps({"rollback": smoke(url, previous)}))
+        raise SystemExit("The release failed its smoke test. Check the live revision.") from None
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--export-only", action="store_true")
+    args = parser.parse_args()
+    with tempfile.TemporaryDirectory(prefix="signalkept-release-") as folder:
+        destination = Path(folder)
+        commit = export(destination)
+        if args.export_only:
+            print(json.dumps({"commit": commit, "files": len(list(destination.rglob("*")))}))
+        else:
+            deploy(destination, commit)
+
+
+if __name__ == "__main__":
+    main()

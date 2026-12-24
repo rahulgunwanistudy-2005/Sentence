@@ -168,6 +168,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--quick", action="store_true")
     parser.add_argument("--freeze", action="store_true")
+    parser.add_argument("--require-recall", type=float)
     args = parser.parse_args()
     if args.freeze:
         if MANIFEST.exists():
@@ -213,6 +214,12 @@ def main() -> None:
             + "\n"
         )
     print(json.dumps(report, ensure_ascii=False, indent=2))
+    if args.require_recall is not None:
+        alerts = local.get("alerts")
+        if not isinstance(alerts, dict) or not alerts["total"]:
+            raise SystemExit("No local benchmark results.")
+        if alerts["found"] / alerts["total"] < args.require_recall:
+            raise SystemExit("Local recall fell below the CI gate.")
 
 
 if __name__ == "__main__":

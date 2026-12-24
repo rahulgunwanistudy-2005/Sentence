@@ -6,12 +6,15 @@ PY := $(RUN) $(ENV_FILE) python
 .PHONY: setup test run probe-agentboxd probe-gemini probe-sse
 setup:
 	$(UV) sync --locked --all-extras
+	npm --prefix frontend ci --cache $(CURDIR)/.cache/npm --no-audit --no-fund
+	npm --prefix frontend run build
 
 test:
 	$(RUN) ruff check .
 	$(RUN) mypy
 	$(RUN) lint-imports
 	$(RUN) pytest
+	npm --prefix frontend run check
 
 run:
 	$(RUN) $(ENV_FILE) uvicorn signalkept.web.app:app --host 127.0.0.1 --port 8000 --no-access-log
@@ -32,3 +35,10 @@ eval:
 .PHONY: train
 train:
 	$(PY) -m scripts.train
+
+.PHONY: test-web build
+build:
+	npm --prefix frontend run build
+
+test-web: build
+	npm --prefix frontend run test
