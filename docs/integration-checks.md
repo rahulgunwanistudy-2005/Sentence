@@ -1,0 +1,21 @@
+# Integration checks
+
+Checked 24 December 2026.
+
+| Link | Probe | Current evidence | Fallback |
+|---|---|---|---|
+| Agentboxd forwarded original | `make probe-agentboxd` using a synthetic-only message id | API docs confirm raw MIME and the screening hold for forwards. Live check requires a read key and the Gmail forward. | Show holds to the user. Offer original files for local analysis. |
+| Decisions API | `make probe-gemini` | Docs confirm Gemini Decision 2, SDK 3.2+ and v1beta. Free quota is account-dependent. Requires a key. | Run the local engine and report mode explicitly. |
+| Deployxa SSE | `make probe-sse URL=https://<project>.deployxa.online` | Deployxa documents support for SSE. First hosted check requires approval and an account. | Probe local Uvicorn first. Keep terminal results retrievable independent of streaming. |
+| OpenMotion | Export a short clip from the browser studio or local install and inspect it | Studio documented. Export pending access and an actual render. | Use the owner's standard assembly kit if the export fails and omit the prize claim. |
+
+For the Agentboxd probe, use an original with subject `SignalKept test original` and body `Your fictional transfer was approved.`, forward it as an attachment from Gmail, and set `AGENTBOXD_PROBE_MESSAGE_ID` to the ID on the forwarded message's Agentboxd page. Release a held test message in the dashboard. The probe checks the MIME attachment in memory and reports only whether the marker was found.
+
+- [GenHacks rules](https://genhacks-open.devpost.com/rules)
+- [Agentboxd API and screening](https://agentboxd.com/docs/api#screening)
+- [Gemini Decisions documentation](https://aistudio.google.com/docs/decisions-api)
+- [Deployxa Git deployment and CLI upload caveat](https://deployxa.com/docs/quickstart)
+- [Deployxa API hosting claims](https://deployxa.com/use-cases/apis)
+- [OpenMotion browser studio](https://open-design.ai/studio/agent?mode=motion)
+
+The local Docker daemon started successfully. The first build stalled pulling `python:3.11-slim` at the Docker Hub TLS handshake. The fallback for this machine is the same FastAPI process under uv. A successful local stream does not establish behavior at the Deployxa proxy.

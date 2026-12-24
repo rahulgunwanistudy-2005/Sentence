@@ -1,0 +1,57 @@
+[project]
+name = "signalkept"
+version = "0.1.0"
+description = "Find the important email in a subscription flood."
+requires-python = ">=3.11,<3.12"
+dependencies = [
+    "fastapi>=0.115,<1",
+    "uvicorn>=0.34,<1",
+]
+
+[project.optional-dependencies]
+gemini = ["google-genai>=3.2,<4"]
+
+[dependency-groups]
+dev = [
+    "httpx>=0.28,<1",
+    "hypothesis>=6,<7",
+    "import-linter>=2,<3",
+    "mypy>=1.15,<2",
+    "pytest>=8,<10",
+    "ruff>=0.11,<1",
+]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.mypy]
+strict = true
+files = ["signalkept/engine", "signalkept/application"]
+
+[tool.importlinter]
+root_package = "signalkept"
+include_external_packages = true
+
+[[tool.importlinter.contracts]]
+name = "Application layers"
+type = "layers"
+layers = [
+    "signalkept.web",
+    "signalkept.adapters",
+    "signalkept.application",
+    "signalkept.engine",
+]
+
+[[tool.importlinter.contracts]]
+name = "Engine has no service dependencies"
+type = "forbidden"
+source_modules = ["signalkept.engine"]
+forbidden_modules = ["sqlite3", "fastapi", "httpx", "urllib.request", "socket", "google"]
