@@ -28,3 +28,7 @@ probe-sse:
 .PHONY: eval
 eval:
 	$(PY) -m scripts.evaluate
+
+.PHONY: train
+train:
+	$(PY) -m scripts.train

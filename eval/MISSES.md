@@ -32,3 +32,7 @@
 - `dev-926-661` (ja, sign_in). None of the four English search terms matched.
 - `dev-927-1301` (ja, credential). None of the four English search terms matched.
 - `dev-928-1251` (ja, sim). None of the four English search terms matched.
+
+## Local classifier
+
+- `dev-909-1687` (es, credential). Looks like a request to reset a password.

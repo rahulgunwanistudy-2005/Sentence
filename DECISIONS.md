@@ -15,3 +15,10 @@
 - Assign separate text families and sender domains to train, calibration, development and test. Keep test labels and raw bytes in a committed hash manifest before tuning. The default evaluation runs on development data.
 - Compare the four Swiss English search terms as case-insensitive whole words across subject and body. Count a result when the alert is shown as found or remains in the review list. Report workload separately as harmless messages kept per flood.
 - Report keyword baseline compute time separately from browser arrival time. Public corpus and blind-set results require separate provenance and reporting.
+
+## Phase 2 · Ranking and provenance
+
+- Train sparse logistic regression on character 3-grams and 4-grams, list headers, and coarse event and invitation signals. Fit a Platt calibration and a recall-first review threshold on the separate calibration families. Retain a readable JSON model and a reproducible training command.
+- Treat receiver authentication as unknown for arbitrary uploads and forwarded originals. An authserv-id string can be forged. For trusted fixtures, require DMARC pass and a passing, exactly aligned SPF or DKIM identity. Strict alignment can leave legitimate forwarded mail unconfirmed.
+- In model mode ask a fixed set of typed questions and select a quote by index from supplied visible lines. A fixed code path owns the displayed reason, state and sender verdict. The model can never call anything on a user's behalf.
+- Report the remaining local miss and incomplete model measurements in the artifacts. The in-repo Gemini adapter shape test uses a constructed response. A recorded service response and calibrated second-pass thresholds still require live calls.

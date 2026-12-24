@@ -9,7 +9,158 @@
       "status": "pending live model calls"
     },
     "local": {
-      "status": "pending engine"
+      "alerts": {
+        "ci95": [
+          0.8426,
+          0.9945
+        ],
+        "found": 31,
+        "total": 32
+      },
+      "batch_compute_ms": {
+        "ci95": [
+          406.0271,
+          1037.0385
+        ],
+        "median": 983.5818,
+        "n": 30
+      },
+      "by_language": {
+        "de": {
+          "ci95": [
+            0.6097,
+            1
+          ],
+          "found": 6,
+          "total": 6
+        },
+        "en": {
+          "ci95": [
+            0.6097,
+            1
+          ],
+          "found": 6,
+          "total": 6
+        },
+        "es": {
+          "ci95": [
+            0.4365,
+            0.9699
+          ],
+          "found": 5,
+          "total": 6
+        },
+        "fr": {
+          "ci95": [
+            0.6457,
+            1
+          ],
+          "found": 7,
+          "total": 7
+        },
+        "ja": {
+          "ci95": [
+            0.6457,
+            1
+          ],
+          "found": 7,
+          "total": 7
+        }
+      },
+      "by_type": {
+        "credential": {
+          "ci95": [
+            0.5291,
+            0.9776
+          ],
+          "found": 7,
+          "total": 8
+        },
+        "delivery": {
+          "ci95": [
+            0.3424,
+            1
+          ],
+          "found": 2,
+          "total": 2
+        },
+        "purchase": {
+          "ci95": [
+            0.6457,
+            1
+          ],
+          "found": 7,
+          "total": 7
+        },
+        "sign_in": {
+          "ci95": [
+            0.5655,
+            1
+          ],
+          "found": 5,
+          "total": 5
+        },
+        "sim": {
+          "ci95": [
+            0.5655,
+            1
+          ],
+          "found": 5,
+          "total": 5
+        },
+        "transfer": {
+          "ci95": [
+            0.5655,
+            1
+          ],
+          "found": 5,
+          "total": 5
+        }
+      },
+      "first_match_compute_ms": {
+        "ci95": [
+          393.1519,
+          1049.743
+        ],
+        "median": 988.8769,
+        "n": 24
+      },
+      "harmless_kept_per_flood": {
+        "ci95": [
+          0,
+          0
+        ],
+        "mean": 0,
+        "n": 30
+      },
+      "hostile_kept": {
+        "injection": {
+          "ci95": [
+            0.7225,
+            1.0
+          ],
+          "found": 10,
+          "total": 10
+        },
+        "spoof": {
+          "ci95": [
+            0.7961,
+            1
+          ],
+          "found": 15,
+          "total": 15
+        }
+      },
+      "hostile_marked_authenticated": 0,
+      "nothing_hidden": {
+        "ci95": [
+          0.5655,
+          1
+        ],
+        "found": 5,
+        "total": 5
+      },
+      "worst_first_match_compute_ms": 2450.1806
     },
     "model_only": {
       "status": "pending live model calls"
@@ -22,6 +173,14 @@
         ],
         "found": 2,
         "total": 32
+      },
+      "batch_compute_ms": {
+        "ci95": [
+          1.434,
+          3.6535
+        ],
+        "median": 3.5527,
+        "n": 30
       },
       "by_language": {
         "de": {
@@ -117,10 +276,10 @@
       },
       "first_match_compute_ms": {
         "ci95": [
-          0.4852,
-          0.6947
+          0.1669,
+          0.3157
         ],
-        "median": 0.5899,
+        "median": 0.2413,
         "n": 2
       },
       "harmless_kept_per_flood": {
@@ -149,6 +308,7 @@
           "total": 15
         }
       },
+      "hostile_marked_authenticated": null,
       "nothing_hidden": {
         "ci95": [
           0.0362,
@@ -163,7 +323,7 @@
         "order",
         "security"
       ],
-      "worst_first_match_compute_ms": 0.6947
+      "worst_first_match_compute_ms": 0.3157
     }
   },
   "profiles": {

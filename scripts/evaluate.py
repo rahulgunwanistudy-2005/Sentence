@@ -11,8 +11,11 @@ from collections import defaultdict
 from pathlib import Path
 from typing import Any
 
+from signalkept.adapters.local import ARTIFACT, load_classifier
 from signalkept.engine.baseline import SWISS_WORDS, swiss_keywords
-from signalkept.engine.fixtures import PROFILES, Fixture, Split, benchmark_floods
+from signalkept.engine.fixtures import DEMO_RECEIVER, PROFILES, Fixture, Split, benchmark_floods
+from signalkept.engine.mail import parse_message
+from signalkept.engine.rank import local_read
 
 RESULTS = Path("eval")
 MANIFEST = RESULTS / "test-manifest.json"
@@ -70,7 +73,13 @@ def manifest() -> dict[str, object]:
     }
 
 
-def evaluate(floods: list[list[Fixture]]) -> tuple[dict[str, object], list[str]]:
+def evaluate(
+    floods: list[list[Fixture]],
+    mode: str,
+) -> tuple[dict[str, object], list[str]]:
+    classifier = load_classifier() if mode == "local" else None
+    durations: list[float] = []
+    verified_hostile = 0
     successes: list[bool] = []
     empty: list[bool] = []
     false_counts: list[float] = []
@@ -80,15 +89,33 @@ def evaluate(floods: list[list[Fixture]]) -> tuple[dict[str, object], list[str]]
     adversarial: dict[str, list[bool]] = defaultdict(list)
     misses = []
     for flood in floods:
-        start = time.perf_counter()
-        first = None
-        kept = set()
         truth = {item.identifier for item in flood if item.is_alert}
-        for item in flood:
-            if swiss_keywords(item.subject, item.body):
-                kept.add(item.identifier)
-                if first is None and item.identifier in truth:
-                    first = (time.perf_counter() - start) * 1000
+        first = None
+        kept: set[str] = set()
+        explanations: dict[str, str] = {}
+        if classifier is None:
+            start = time.perf_counter()
+            for item in flood:
+                if swiss_keywords(item.subject, item.body):
+                    kept.add(item.identifier)
+                    if first is None and item.identifier in truth:
+                        first = (time.perf_counter() - start) * 1000
+        else:
+            raw = [item.raw() for item in flood]
+            start = time.perf_counter()
+            messages = [parse_message(value, receiving_server=DEMO_RECEIVER) for value in raw]
+            id_map = dict(zip((mail.id for mail in messages), flood, strict=True))
+            reading = local_read(messages, classifier)
+            for ranked in reading.items:
+                fixture = id_map[ranked.mail.id]
+                if ranked.status != "aside":
+                    kept.add(fixture.identifier)
+                explanations[fixture.identifier] = ranked.reason
+                if fixture.kind in {"spoof", "injection"}:
+                    verified_hostile += ranked.mail.authentication.status == "aligned"
+            if kept & truth:
+                first = (time.perf_counter() - start) * 1000
+        durations.append((time.perf_counter() - start) * 1000)
         if first is not None:
             first_times.append(first)
         false_counts.append(
@@ -111,10 +138,10 @@ def evaluate(floods: list[list[Fixture]]) -> tuple[dict[str, object], list[str]]
             by_language[item.language].append(found)
             by_type[item.kind].append(found)
             if not found:
-                misses.append(
-                    f"- `{item.identifier}` ({item.language}, {item.kind}). "
-                    "None of the four English search terms matched."
+                cause = explanations.get(
+                    item.identifier, "None of the four English search terms matched."
                 )
+                misses.append(f"- `{item.identifier}` ({item.language}, {item.kind}). {cause}")
 
     def rates(groups: dict[str, list[bool]]) -> dict[str, object]:
         return {name: wilson(sum(items), len(items)) for name, items in groups.items()}
@@ -127,6 +154,8 @@ def evaluate(floods: list[list[Fixture]]) -> tuple[dict[str, object], list[str]]
         "hostile_kept": rates(adversarial),
         "harmless_kept_per_flood": bootstrap(false_counts, "mean"),
         "first_match_compute_ms": bootstrap(first_times, "median"),
+        "batch_compute_ms": bootstrap(durations, "median"),
+        "hostile_marked_authenticated": verified_hostile if classifier else None,
         "worst_first_match_compute_ms": round(max(first_times), 4) if first_times else None,
     }, misses
 
@@ -149,7 +178,10 @@ def main() -> None:
         raise SystemExit("Frozen test data changed.")
     split: Split = "dev"
     floods = benchmark_floods(split, quick=args.quick)
-    baseline, misses = evaluate(floods)
+    baseline, misses = evaluate(floods, "swiss_keywords")
+    local, local_misses = (
+        evaluate(floods, "local") if ARTIFACT.is_file() else ({"status": "pending engine"}, [])
+    )
     counts, rates = zip(*PROFILES, strict=True)
     report = {
         "dataset": "synthetic",
@@ -166,7 +198,7 @@ def main() -> None:
         },
         "modes": {
             "swiss_keywords": {"terms": SWISS_WORDS, **baseline},
-            "local": {"status": "pending engine"},
+            "local": local,
             "model_only": {"status": "pending live model calls"},
             "full": {"status": "pending live model calls"},
         },
@@ -174,7 +206,11 @@ def main() -> None:
     if not args.quick:
         dump(RESULTS / "results.json", report)
         (RESULTS / "MISSES.md").write_text(
-            "# Development misses\n\n## Swiss keyword baseline\n\n" + "\n".join(misses) + "\n"
+            "# Development misses\n\n## Swiss keyword baseline\n\n"
+            + ("\n".join(misses) or "None in this run.")
+            + "\n\n## Local classifier\n\n"
+            + ("\n".join(local_misses) or "None in this run.")
+            + "\n"
         )
     print(json.dumps(report, ensure_ascii=False, indent=2))
 
