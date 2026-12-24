@@ -5,7 +5,7 @@ PY := $(RUN) $(ENV_FILE) python
 
 .PHONY: setup test run probe-agentboxd probe-gemini probe-sse
 setup:
-	$(UV) sync --locked
+	$(UV) sync --locked --all-extras
 
 test:
 	$(RUN) ruff check .
@@ -14,7 +14,7 @@ test:
 	$(RUN) pytest
 
 run:
-	$(RUN) $(ENV_FILE) uvicorn signalkept.web.app:app --host 127.0.0.1 --port 8000
+	$(RUN) $(ENV_FILE) uvicorn signalkept.web.app:app --host 127.0.0.1 --port 8000 --no-access-log
 
 probe-agentboxd:
 	$(PY) -m scripts.probes agentboxd

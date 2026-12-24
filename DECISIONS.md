@@ -22,3 +22,11 @@
 - Treat receiver authentication as unknown for arbitrary uploads and forwarded originals. An authserv-id string can be forged. For trusted fixtures, require DMARC pass and a passing, exactly aligned SPF or DKIM identity. Strict alignment can leave legitimate forwarded mail unconfirmed.
 - In model mode ask a fixed set of typed questions and select a quote by index from supplied visible lines. A fixed code path owns the displayed reason, state and sender verdict. The model can never call anything on a user's behalf.
 - Report the remaining local miss and incomplete model measurements in the artifacts. The in-repo Gemini adapter shape test uses a constructed response. A recorded service response and calibrated second-pass thresholds still require live calls.
+
+## Phase 3 · Sessions and integrations
+
+- Use two bounded async workers, with a priority queue for incoming rescues and separate ordering by local suspicion for model requests. Publish a local result before second-pass work, then update it as answers arrive. Use a shared request and token budget, a run deadline, and a circuit breaker. Model work is currently limited to ten prioritized emails per run.
+- Keep SQLite session data for 24 hours. Session URLs contain 192 bits of random capability material. Disable access logs, omit session identifiers from stage logs, and keep API responses out of browser and proxy caches. Raw uploads live in bounded memory for processing. Persist the plain-text result fields needed by the review pile.
+- Opt-in public challenge text is treated as fictional and is never cached. Synthetic canned replay caches only validated probabilities and candidate indices. Uploaded and forwarded originals use the local engine.
+- Use an inbox-provisioning Agentboxd key separately from the read key. Outbound notices require a separate configured sender and an allowlisted trusted recipient. Explicit approval is tied to the draft content hash.
+- Use signed webhook envelopes and reread current inbox state. A blocked or held attachment remains visible as missing coverage. The test suite uses constructed API fixtures. Live Gmail-forward and proxy checks require the account and approved deployment.

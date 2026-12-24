@@ -21,3 +21,11 @@ For the Agentboxd probe, use an original with subject `SignalKept test original`
 The local Docker daemon started successfully. The first build stalled pulling `python:3.11-slim` at the Docker Hub TLS handshake. The fallback for this machine is the same FastAPI process under uv. A successful local stream does not establish behavior at the Deployxa proxy.
 
 A loopback probe received both events with a 0.652 second gap. The expected gap is set by `probe_events` in `signalkept/web/app.py`. This measured transport check uses `scripts.probes.sse`.
+
+## Backend check
+
+`make test` covers the local stream, upload retries, archive rejection, a synthetic attached original, held-mail handling, the Agentboxd signature verifier, and fallback after a simulated model disconnect. The Agentboxd HTTP contract test uses constructed fixtures. A Gmail-to-Agentboxd round trip is still pending.
+
+For a local rescue address, add a separate `AGENTBOXD_INBOX_KEY` with inbox provisioning scope and a workspace-scoped `AGENTBOXD_READ_KEY` limited to reading the temporary inboxes and mail. Use **Refresh rescue** for local operation. For deployed automatic updates, register an envelope webhook at `/api/hooks/agentboxd` for `message.received`, `message.enriched`, and `message.released`. Set its secret in the host vault.
+
+Optional trusted-person notices need a separate send and draft key, `AGENTBOXD_NOTIFY_INBOX_ID` for a sending inbox, and `AGENTBOXD_NOTIFY_TO` with the approved recipient addresses. Temporary rescue inboxes receive only.
