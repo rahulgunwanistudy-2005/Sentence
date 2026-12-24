@@ -1,0 +1,176 @@
+{
+  "computer": "Darwin arm64",
+  "dataset": "synthetic",
+  "floods": 30,
+  "intervals": "Wilson for proportions; seeded bootstrap over floods for means and medians.",
+  "messages": 58710,
+  "modes": {
+    "full": {
+      "status": "pending live model calls"
+    },
+    "local": {
+      "status": "pending engine"
+    },
+    "model_only": {
+      "status": "pending live model calls"
+    },
+    "swiss_keywords": {
+      "alerts": {
+        "ci95": [
+          0.0173,
+          0.2015
+        ],
+        "found": 2,
+        "total": 32
+      },
+      "by_language": {
+        "de": {
+          "ci95": [
+            0.0,
+            0.3903
+          ],
+          "found": 0,
+          "total": 6
+        },
+        "en": {
+          "ci95": [
+            0.0968,
+            0.7
+          ],
+          "found": 2,
+          "total": 6
+        },
+        "es": {
+          "ci95": [
+            0.0,
+            0.3903
+          ],
+          "found": 0,
+          "total": 6
+        },
+        "fr": {
+          "ci95": [
+            0.0,
+            0.3543
+          ],
+          "found": 0,
+          "total": 7
+        },
+        "ja": {
+          "ci95": [
+            0.0,
+            0.3543
+          ],
+          "found": 0,
+          "total": 7
+        }
+      },
+      "by_type": {
+        "credential": {
+          "ci95": [
+            0.0224,
+            0.4709
+          ],
+          "found": 1,
+          "total": 8
+        },
+        "delivery": {
+          "ci95": [
+            0,
+            0.6576
+          ],
+          "found": 0,
+          "total": 2
+        },
+        "purchase": {
+          "ci95": [
+            0.0,
+            0.3543
+          ],
+          "found": 0,
+          "total": 7
+        },
+        "sign_in": {
+          "ci95": [
+            0,
+            0.4345
+          ],
+          "found": 0,
+          "total": 5
+        },
+        "sim": {
+          "ci95": [
+            0,
+            0.4345
+          ],
+          "found": 0,
+          "total": 5
+        },
+        "transfer": {
+          "ci95": [
+            0.0362,
+            0.6245
+          ],
+          "found": 1,
+          "total": 5
+        }
+      },
+      "first_match_compute_ms": {
+        "ci95": [
+          0.4852,
+          0.6947
+        ],
+        "median": 0.5899,
+        "n": 2
+      },
+      "harmless_kept_per_flood": {
+        "ci95": [
+          27.8,
+          50.8667
+        ],
+        "mean": 39.0667,
+        "n": 30
+      },
+      "hostile_kept": {
+        "injection": {
+          "ci95": [
+            0,
+            0.2775
+          ],
+          "found": 0,
+          "total": 10
+        },
+        "spoof": {
+          "ci95": [
+            0,
+            0.2039
+          ],
+          "found": 0,
+          "total": 15
+        }
+      },
+      "nothing_hidden": {
+        "ci95": [
+          0.0362,
+          0.6245
+        ],
+        "found": 1,
+        "total": 5
+      },
+      "terms": [
+        "password",
+        "payment",
+        "order",
+        "security"
+      ],
+      "worst_first_match_compute_ms": 0.6947
+    }
+  },
+  "profiles": {
+    "max_per_hour": 3387,
+    "mean_messages": 1957,
+    "mean_per_hour": 1516,
+    "min_per_hour": 81
+  },
+  "split": "dev"
+}

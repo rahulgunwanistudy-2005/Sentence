@@ -30,7 +30,9 @@ def agentboxd() -> dict[str, object]:
             raw = response.read(2_000_001)
     except HTTPError as error:
         if error.code == 409:
-            raise SystemExit("Original mail is withheld. Release the synthetic check in Agentboxd.")
+            raise SystemExit(
+                "Original mail is withheld. Release the synthetic check in Agentboxd."
+            ) from None
         raise SystemExit(f"Agentboxd read failed with HTTP {error.code}.") from None
     if len(raw) > 2_000_000:
         raise SystemExit("Synthetic probe exceeded its size limit.")

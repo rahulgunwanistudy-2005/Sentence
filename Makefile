@@ -1,19 +1,20 @@
 UV := env -u VIRTUAL_ENV UV_CACHE_DIR=$(CURDIR)/.cache/uv uv
+RUN := $(UV) run --offline --no-sync
 ENV_FILE := $(if $(wildcard .env),--env-file .env,)
-PY := $(UV) run $(ENV_FILE) python
+PY := $(RUN) $(ENV_FILE) python
 
 .PHONY: setup test run probe-agentboxd probe-gemini probe-sse
 setup:
 	$(UV) sync --locked
 
 test:
-	$(UV) run --locked ruff check .
-	$(UV) run --locked mypy
-	$(UV) run --locked lint-imports
-	$(UV) run --locked pytest
+	$(RUN) ruff check .
+	$(RUN) mypy
+	$(RUN) lint-imports
+	$(RUN) pytest
 
 run:
-	$(UV) run --locked $(ENV_FILE) uvicorn signalkept.web.app:app --host 127.0.0.1 --port 8000
+	$(RUN) $(ENV_FILE) uvicorn signalkept.web.app:app --host 127.0.0.1 --port 8000
 
 probe-agentboxd:
 	$(PY) -m scripts.probes agentboxd
@@ -23,3 +24,7 @@ probe-gemini:
 
 probe-sse:
 	$(PY) -m scripts.probes sse $(URL)
+
+.PHONY: eval
+eval:
+	$(PY) -m scripts.evaluate

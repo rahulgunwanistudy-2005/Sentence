@@ -54,4 +54,4 @@ layers = [
 name = "Engine has no service dependencies"
 type = "forbidden"
 source_modules = ["signalkept.engine"]
-forbidden_modules = ["sqlite3", "fastapi", "httpx", "urllib.request", "socket", "google"]
+forbidden_modules = ["sqlite3", "fastapi", "httpx", "urllib", "socket", "google"]

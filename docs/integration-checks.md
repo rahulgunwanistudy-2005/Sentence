@@ -19,3 +19,5 @@ For the Agentboxd probe, use an original with subject `SignalKept test original`
 - [OpenMotion browser studio](https://open-design.ai/studio/agent?mode=motion)
 
 The local Docker daemon started successfully. The first build stalled pulling `python:3.11-slim` at the Docker Hub TLS handshake. The fallback for this machine is the same FastAPI process under uv. A successful local stream does not establish behavior at the Deployxa proxy.
+
+A loopback probe received both events with a 0.652 second gap. The expected gap is set by `probe_events` in `signalkept/web/app.py`. This measured transport check uses `scripts.probes.sse`.
