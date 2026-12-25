@@ -39,3 +39,7 @@ The job rebuilds and tests the project, exports an allowlisted set of committed 
 ## Local container evidence
 
 The final local load trial ran the hardening commit in an ARM64 Docker container with a 512 MiB limit. The recorded peak, admission counts and SSE spacing are in [the load result](../eval/container.json). The Docker import, readiness, frontend, and production-style event stream passed locally. Deployxa proxy and rollback remain live-account checks.
+
+## Blind authors
+
+Keep independent fictional originals in an ignored local folder. The manifest is a JSON array of relative `.eml` paths in that folder. Run `.venv/bin/python -m scripts.evaluate_blind PATH/manifest.json` from the project directory. The script inserts each alert at a different seeded location in a fictional batch and records counts in `.cache/blind-report.json`. Keep these results separate from the generator's frozen benchmark. A single in-repo dry run checked the command path with an invented input. No independent author originals have been supplied yet.

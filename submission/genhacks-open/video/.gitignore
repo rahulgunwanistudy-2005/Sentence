@@ -1,0 +1,11 @@
+.auth/
+.stage/
+.bundle/
+raw/*.frames/
+qa/frames/
+voice/tts/
+out/render.mp4
+raw/
+out/
+voice/
+native/

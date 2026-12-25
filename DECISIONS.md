@@ -44,3 +44,10 @@
 - Add an offline hard-ham check. Its spam labels cannot establish alert recall or confirm that every retained message was harmless.
 - Store signed Agentboxd event receipts before acknowledging delivery. A successful rescue write consumes the receipts for fully ingested messages. Retry an unread receipt within bounded backoff and retain the explicit manual refresh action.
 - Enable an opt-in live comparison on a fixed synthetic cohort. Until real API calls and calibration are recorded, publish the missing model metrics as pending.
+
+## Phase 6 · Submission assets
+
+- Use the owner's submission skill for source checking, draft, capture, independent review and editor revisions. Keep the narrated version and event filing separate from the captioned local draft.
+- Use the pinned OpenMotion application in an isolated workspace. Import the actual capture timeline, apply the reviewed edit inside OpenMotion, and export the resulting revision. Keep the editable archive and exported video local.
+- Present the frozen test with its misses and review workload. The evidence screen and proof card use the recorded JSON. Keep live sponsor claims conditional until their individual checks run.
+- Create the requested `~/SignalKept` checkout from the committed local history. Leave the original working directory available and keep all credentials out of the clone.

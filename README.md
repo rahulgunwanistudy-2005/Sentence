@@ -4,7 +4,7 @@
 
 SignalKept finds alerts buried in a subscription flood and shows the original lines worth checking.
 
-<!-- payoff-capture -->
+![SignalKept surfaces an original alert in a fictional flood](docs/demo/payoff.gif)
 
 ## Try it
 
@@ -15,7 +15,7 @@ make run
 
 Open [SignalKept locally](http://127.0.0.1:8000), choose **Find the alert**, and open the set-aside pile. Try the empty and several-alert scenarios, or write a fictional message and see whether it surfaces.
 
-The local replay requires no account. The public live link and submission video are pending.
+The local replay requires no account. The public live link and hosted submission video are pending. [Submission pack](submission/genhacks-open/README.md)
 
 ## Results
 
@@ -60,6 +60,7 @@ The [engine](signalkept/engine/) owns parsing, receiver provenance, ranking and 
 | Training and development results | `make train`, then `make eval` |
 | Frozen test | [Manifest](eval/test-manifest.json), [first recorded run](eval/final-test.json), [misses](eval/final-test.md) |
 | Local speed and memory  | `make measure`, [browser timing](eval/browser.json), [Docker load](eval/container.json) |
+| Blind author set | `python -m scripts.evaluate_blind PATH/manifest.json` from the project environment, with independent fictional .eml files |
 | Live model comparison | `make eval-model` with a free-tier Gemini key and synthetic mail |
 | Product and security review | [Design](DESIGN.md), [three screenshot rounds](docs/design/REVIEW.md), [independent review](docs/review-findings.md) |
 

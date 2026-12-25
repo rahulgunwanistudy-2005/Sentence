@@ -12,3 +12,5 @@
 - Anthropic's [frontend-design, theme-factory, canvas-design and webapp-testing skills](https://github.com/anthropics/skills/tree/719bc4d770751e89b8937629f83a2f87bcdef070) at the requested commit informed the design process. Original licenses are preserved.
 - Proton Mail's documentation and Monzo's account guidance informed hierarchy and action copy. SignalKept's visuals were designed for this project.
 - The [Apache SpamAssassin hard-ham corpus](https://spamassassin.apache.org/old/publiccorpus/readme.html) was used offline for the out-of-distribution count. Copyright in the messages remains with their authors. The repository contains aggregate results only.
+- The owner's hackathon-submission skill guided the submission draft, independent review and scripted Chrome capture. FFmpeg processed captures and generated the README GIF.
+- OpenMotion 0.2.1 imported the native demo timeline and applied the caption revision. Its local HyperFrames renderer and GSAP runtime were used for the export workflow. The footage comes from SignalKept running locally, and the authoring bundle contains no music or generated speech.
