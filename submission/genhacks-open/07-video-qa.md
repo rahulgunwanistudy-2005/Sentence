@@ -16,9 +16,9 @@ Reviewed all four contact sheets and the marked frames from the [captioned draft
 
 - s09. Set `links` to the approved public replay and code URLs once both work signed out. Keep the tagline and scene IDs.
 
-## Re-captures needed
+## Pile re-capture follow-up
 
-- s04. After opening `[data-demo="pile"]`, scroll it to the top of the capture viewport, search `password`, and wait for the results to settle. Open `.pile-group > summary` and one `.pile-message > summary` inside it. Verify that the search term, group, subject, and reason fit above the caption, whose top is at y=923 in the 1080p composition. End the clip on that view so the native hold inherits it. Review the fresh frame around 0:48 at 1080p and at the intended embed size.
+- s04. The new capture scrolls the opened group into view and expands a message. The search term, group, subject, and reason are visible above y=923 in the checked capture. The [revised source](video/out/signalkept-openmotion-voiced-cut-source.zip) imported successfully. Review the frame around 0:48 at 1080p and at the intended embed size after rendering the voiced cut.
 
 ## User tasks
 

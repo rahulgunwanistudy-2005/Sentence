@@ -28,17 +28,32 @@ export default {
     },
     s04: {
       start: '/',
-      steps: [
-        { do: 'click', sel: replay },
-        { do: 'waitFor', sel: line },
-        { do: 'click', sel: '[data-demo="open-pile"]' },
-        { do: 'waitFor', sel: '[data-demo="pile"] summary' },
-        { do: 'type', sel: '[data-demo="pile-search"]', text: 'password', delay: 55 },
-        { do: 'wait', ms: 440 },
-        { do: 'click', sel: '[data-demo="pile"] summary' },
-        { do: 'screenshot', name: 'pile' },
-        { do: 'wait', ms: 2200 },
-      ],
+      run: async (page, helpers) => {
+        const pile = '[data-demo="pile"]'
+        const group = `${pile} .pile-group`
+        const message = `${group}[open] .pile-message`
+        await helpers.click(replay)
+        await page.locator(line).waitFor()
+        await helpers.click('[data-demo="open-pile"]')
+        await page.locator(`${pile} summary`).first().waitFor()
+        await helpers.type('[data-demo="pile-search"]', 'password', { delay: 55 })
+        await helpers.wait(440)
+        await helpers.click(`${group} > summary`)
+        await page.locator(pile).evaluate(element => {
+          const top = window.scrollY + element.getBoundingClientRect().top - 100
+          window.scrollTo({ top, behavior: 'instant' })
+        })
+        await helpers.click(`${message} > summary`)
+        const expanded = page.locator(`${message}[open] p`).first()
+        await expanded.waitFor()
+        const bounds = await expanded.boundingBox()
+        if (!bounds || bounds.y < 100 || bounds.y + bounds.height > 900) {
+          throw new Error('The expanded message must be clear of the caption area')
+        }
+        await helpers.wait(400)
+        await helpers.screenshot('pile')
+        await helpers.wait(2200)
+      },
     },
     s05: {
       start: '/#challenge',

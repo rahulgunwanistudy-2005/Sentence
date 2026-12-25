@@ -5,10 +5,11 @@ The draft uses five recordings of the actual local application and captioned tit
 ## Local delivery
 
 - [Captioned OpenMotion draft](out/signalkept-captioned-draft.mp4)
-- [Editable OpenMotion project](out/signalkept-openmotion.zip)
+- [Editable source for the voiced cut](out/signalkept-openmotion-voiced-cut-source.zip)
+- [Editable source for the rendered draft](out/signalkept-openmotion.zip)
 - [Technical QA](out/technical-qa.json) and [video kit review](out/qa/report.md)
 
-The checked export runs 2:35 at 1920×1080 and 30 fps. It decoded in full. No watermark was visible in the sampled frames. During the pile hold, the caption covers some expanded rows. Lift the pile in the voiced cut. A second full render with the higher pile position timed out, so this delivery pairs the successful export with its matching editable timeline.
+The checked export runs 2:35 at 1920×1080 and 30 fps. It decoded in full. No watermark was visible in the sampled frames. During the pile hold, the caption covers some expanded rows. An alternate full render timed out. The source for the voiced cut imports successfully in OpenMotion and uses a new capture that places the expanded message and its reason above the caption area. Check that scene in the next full export.
 
 ## Sources
 
