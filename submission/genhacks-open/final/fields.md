@@ -5,9 +5,9 @@
 | Project name | SignalKept |
 | Tagline (elevator pitch, shows on the gallery tile) | Finds the bank or login alert hidden in a flood of sign-up emails. |
 | Project story | Paste [page.md](page.md) as is. Its images load from `raw.githubusercontent.com/rahulgunwanistudy-2005/Sentence/main/docs/...`. Check the preview: if an image does not render, upload the same file from `docs/` at that spot. |
-| Built with | Python, FastAPI, Uvicorn, SQLite, React, TypeScript, Vite, Docker, Playwright, axe-core, Remotion, OpenAI Codex, Claude Code |
+| Built with | Python, FastAPI, Uvicorn, SQLite, React, TypeScript, Vite, Docker, Gemini API, Agentboxd, Deployxa, Playwright, axe-core, Remotion, OpenAI Codex, Claude Code |
 | Code link | https://github.com/rahulgunwanistudy-2005/Sentence |
-| Try it out / live URL | https://signalkept.deployxa.online (Deployxa; verified on 2026-12-26: page, replay, pile search and event stream). Also add the code link. |
+| Try it out / live URL | https://signalkept.deployxa.online (Deployxa; verified on 2026-12-27: page, replay, pile search, evidence panel and event stream). Also add the code link. |
 | Demo video | Paste the YouTube link after uploading `video/out/final.mp4`. YouTube or Vimeo, public, embedding on, at most 3:00. Check the submission preview signed out. |
 | Track | AI, Agentic Systems, Cybersecurity, and Dev Tools. Select it in **Additional Info**, under **Sponsor / Special Prizes**. |
 | Team | Attach and verify the solo entrant through Manage Team. Confirm eligibility and registration. |
@@ -27,7 +27,7 @@ The cover keeps the short line "600 emails. One that matters." The tagline field
 
 ## Disclosure check before submitting
 
-- If the uploaded video uses the synthetic placeholder voice instead of the owner's narration, add one sentence to the page credits: "The narration is a synthetic text-to-speech voice." The rules ask the story to list every AI tool used.
+- The page credits, YouTube description and CREDITS.md say the narration is a synthetic text-to-speech voice. The rules ask the story to list every AI tool used.
 
 ## Testing instructions
 

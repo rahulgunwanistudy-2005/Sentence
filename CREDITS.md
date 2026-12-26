@@ -1,6 +1,6 @@
 # Credits
 
-- Product brief and entry by the project owner. Code and documentation written for this entry with OpenAI Codex. The night-theme interface restyle, demo captures and gallery cards were made with Claude Code.
+- Product brief and entry by the project owner. Code and documentation written for this entry with OpenAI Codex. The night-theme interface restyle, demo captures and gallery cards were made with Claude Code. The demo video was assembled with Remotion; its narration is a synthetic text-to-speech voice (macOS `say`).
 - Python 3.11 and the Python standard library, FastAPI, Uvicorn, Google Gen AI Python SDK, uv and Docker.
 - Ruff, mypy, import-linter, pytest, Hypothesis, HTTPX and GitHub Actions for checks.
 - [Swiss NCSC subscription-bombing guidance](https://www.bacs.admin.ch/en/26w6-en) provides the keyword baseline.
