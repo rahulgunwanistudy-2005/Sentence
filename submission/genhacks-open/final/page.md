@@ -26,14 +26,14 @@
 
 ![Diagram: seeded replay and uploaded originals feed bounded intake, parsing and local ranking, ending in the review tray and searchable pile. Agentboxd and Gemini appear as dashed optional boxes.](https://raw.githubusercontent.com/rahulgunwanistudy-2005/Sentence/main/docs/gallery/08-architecture.png)
 
-*Diagram. Solid boxes run today. Dashed boxes are optional providers whose live checks are pending.*
+*Diagram. Solid boxes run today. Dashed boxes are optional providers that run with their own keys.*
 
 - **One reader for every source.** The seeded replay and uploaded originals go through the same parser and ranking queue. FastAPI streams results to a React interface. SQLite holds private sessions that expire after 24 hours.
 - **Local ranking.** Repeated mail is grouped by template, a calibrated character n-gram model scores each message, and the reader picks the original line to quote.
-- **Gemini Decisions (optional).** Asks fixed, typed questions about fictional mail only, and validates the returned probabilities and line index. Uploads and the rescue path run without it.
+- **Gemini Decisions (optional).** Asks fixed, typed questions about fictional mail only, and validates the returned probabilities and line index. Uploads and the rescue path run without it. Live check on 27 December: on 5 fictional development floods (405 messages), Gemini-assisted ranking found 5 of 5 alerts with 50 model calls, the same as the local reader. The hosted demo does not call it.
 - **Agentboxd (optional).** Creates a temporary rescue address, verifies signed webhooks, and fetches the original MIME with `GET /v1/messages/:id/raw`. If Agentboxd screening holds a forwarded message, SignalKept skips it, counts it, and the tray says how many batches wait for release there. Contract tests use synthetic fixtures.
-- **Deployxa (hosting).** The public demo at [signalkept.deployxa.online](https://signalkept.deployxa.online) runs on Deployxa, built from the repo's Dockerfile and health-checked before traffic switched. The event stream works through its proxy. A release script is also included: it uploads a clean Git export with `deployxa deploy --watch`, checks that `/readyz` reports the released commit, probes the stream, and runs `deployxa rollback previous` on failure. That scripted release and rollback have not been run yet.
-- **Not yet live:** a live Gemini request and a Gmail forward through Agentboxd. The hosted demo uses the local reader only, with uploads turned off.
+- **Deployxa (hosting).** The public demo at [signalkept.deployxa.online](https://signalkept.deployxa.online) runs on Deployxa, built from the repo's Dockerfile and health-checked before traffic switched. The event stream works through its proxy. The current version was shipped by the included release script: it uploads a clean Git export with the Deployxa CLI, waits until `/readyz` reports the released commit, probes the stream, and runs `deployxa rollback previous` on failure. On 27 December the release reported its commit and the stream events arrived 0.69 s apart, so no rollback was needed.
+- **Not yet live:** a Gmail forward through Agentboxd, and a rollback drill on a deliberately failed release. The hosted demo uses the local reader only, with uploads turned off.
 
 ### Frozen synthetic benchmark
 

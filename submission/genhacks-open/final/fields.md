@@ -21,7 +21,7 @@ The cover keeps the short line "600 emails. One that matters." The tagline field
 ## Bonus decisions
 
 - **Agentboxd.** Leave unchecked until a live forwarded-original round trip is verified. Current evidence covers the adapter, held-mail counting and contract tests.
-- **Deployxa (Best Use of Deployxa).** Eligible to opt in: the project is deployed and verified at https://signalkept.deployxa.online. Check the prize terms in the form before selecting it. The scripted release and rollback have not been run.
+- **Deployxa (Best Use of Deployxa).** Eligible to opt in: the project is deployed and verified at https://signalkept.deployxa.online. Check the prize terms in the form before selecting it. The scripted release passed on 27 December; rollback is wired but has not been triggered.
 - **OpenDesign.** Leave unchecked. The submitted video is assembled with Remotion, not OpenMotion. Opt in only if the final cut is made in OpenMotion by a route that meets "from a prompt or reference video", and then name that route in the credits.
 - **Extra forms.** Check the actual form for any additional requirements.
 

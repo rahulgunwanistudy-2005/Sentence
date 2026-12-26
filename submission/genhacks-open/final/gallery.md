@@ -11,7 +11,7 @@ Upload in this order. Each card is 1500×1000 (3:2), under 1 MB, and made from a
 | 5 | `05-challenge.png` | Bury a fictional message and see whether it comes back. Sender verification is simulated. |
 | 6 | `06-empty.png` | No alert found is not proof. SignalKept says so and points to checking the account directly. |
 | 7 | `07-benchmark-expanded.png` | Frozen synthetic test, 30 floods: 21 of 32 alerts surfaced vs 3 of 32 for keyword search, with more harmless mail to review (119.8 vs 39.4 per flood). |
-| 8 | `08-architecture.png` | Diagram: one local reader from supplied mail to the review tray. Dashed providers are optional and their live checks are pending. |
+| 8 | `08-architecture.png` | Diagram: one local reader from supplied mail to the review tray. Dashed providers are optional and run with their own keys. |
 
 Inline story images load from the public repo (`raw.githubusercontent.com/rahulgunwanistudy-2005/Sentence/main/docs/gallery/` and `docs/demo/payoff-tray.gif`). If Devpost's editor does not render a linked image, upload the same file in the editor at that spot. After pushing new images, wait about 5 minutes for the raw CDN cache before checking the preview.
 

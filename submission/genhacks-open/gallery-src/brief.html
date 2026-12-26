@@ -144,7 +144,7 @@
 <!-- 6. How it works -->
 <section class="page" style="padding:40px 64px">
   <div class="shot" style="width:837px;height:558px;margin:0 auto;border-radius:16px"><img src="../video/out/gallery/08-architecture.png" alt="Architecture diagram" style="object-fit:contain"></div>
-  <p class="cap" style="margin:12px auto 0;max-width:837px">Diagram. Solid boxes run today; dashed boxes are optional providers (Agentboxd rescue addresses, Gemini typed questions) whose live checks are pending. The public demo is hosted on Deployxa; its scripted release and rollback have not been run yet.</p>
+  <p class="cap" style="margin:12px auto 0;max-width:837px">Diagram. Solid boxes run today; dashed boxes are optional providers (Agentboxd rescue addresses, Gemini typed questions) that run with their own keys. Gemini passed a live check on 27 December. The public demo is hosted on Deployxa and shipped by the scripted release.</p>
   <div class="foot"><span>Python · FastAPI · SQLite · React · TypeScript · Docker</span><span>6 / 8</span></div>
 </section>
 
@@ -189,7 +189,8 @@
     <div class="box">
       <h3>Works today</h3>
       <ul class="clean" style="gap:8px;font-size:14.5px">
-        <li>Public demo on Deployxa, health-checked</li>
+        <li>Public demo on Deployxa, shipped by the scripted release</li>
+        <li>Live Gemini check: 5 of 5 alerts on synthetic floods</li>
         <li>Seeded replay in three scenarios</li>
         <li>Local reading of uploaded .eml / .mbox</li>
         <li>Searchable set-aside pile with reasons</li>
@@ -201,9 +202,8 @@
     <div class="box">
       <h3>Next (plans)</h3>
       <ul class="clean" style="gap:8px;font-size:14.5px">
-        <li>Live Gemini comparison on synthetic mail</li>
         <li>A Gmail forward through an Agentboxd rescue address</li>
-        <li>Run the scripted Deployxa release, with revision checks and rollback</li>
+        <li>A rollback drill on a deliberately failed release</li>
         <li>A blind author set written by people outside the project</li>
       </ul>
     </div>
