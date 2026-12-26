@@ -197,11 +197,11 @@
       "lines": [
         "The same reader handles the seeded replay and locally uploaded originals. It groups repeated mail and ranks the batch.",
         "The browser gets a review tray and a pile you can search.",
-        "Gemini and Agentboxd forwarding are optional steps on the same path. Their live checks are pending."
+        "Gemini questions and Agentboxd forwarding are optional providers that plug into the same path."
       ],
       "image": "out/gallery/08-architecture.png",
       "fit": "contain",
-      "describe": "Labelled diagram card (kicker reads Diagram · How it works): replay and uploaded originals through one local reader; dashed boxes are optional providers with live checks pending."
+      "describe": "Labelled diagram card (kicker reads Diagram · How it works): replay and uploaded originals through one local reader; dashed boxes are optional providers that need their own keys."
     },
     {
       "id": "s09",
