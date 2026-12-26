@@ -1,5 +1,16 @@
 # SignalKept design
 
+## Current direction · Night watch
+
+The flood reads as a night sky of dim marks. The one alert is the single lit window, warm against the dark. That idea comes from the Dribbble shot [Qyverix Mail: Calm, fast, and yours](https://dribbble.com/shots/28001851-Qyverix-Mail-Calm-fast-and-yours): deep navy, an editorial serif headline with an italic accent, small mono labels and one warm light in the scene. The before/after framing of the tray (600 marks, then one sheet) follows [AI Inbox Triage](https://dribbble.com/shots/28003041-AI-Inbox-Triage-47-Unread-to-6-Decisions).
+
+- Palette. Night `#090D27`, panel navy `#151C52`, starlight ink `#EEF0FF`, lavender `#B8C0FF`, lamp `#FFC46B`, paper `#FBF8F1`.
+- Type. Instrument Serif for the headline, counts, headings and the verbatim email line. JetBrains Mono for labels, senders and status. Manrope for body copy and actions.
+- Layout. The sorting-tray structure below is unchanged. The alert lands on a warm paper sheet that glows against the dark tray. One mark in the opening field is lit to foreshadow it.
+- Checks. Every journey passes axe WCAG 2.1 AA on desktop and at 360 px. [Round 4 screenshots](docs/design/round-4-after/)
+
+## Earlier exploration
+
 A subscription flood produces hundreds of documents that all demand the same amount of attention. The design has to make that competition visible, then make it stop. The quiet after the search belongs to the quoted email line and the action the reader can take.
 
 ## Directions

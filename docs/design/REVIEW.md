@@ -25,3 +25,11 @@ Keep the three headline comparison columns visible at 360 px and place workload 
 On phones after a result arrives, compact the introduction and give the original email line more space above the fold. Change replay to a secondary button, move timing and confidence into disclosure, and add an action that copies the private rescue link. Keep the full opening treatment for a new replay. Keyboard and reduced-motion checks run on the final layout.
 
 [Desktop opening after](round-3-after/desktop-opening.png) · [Phone result after](round-3-after/phone-360-found.png)
+
+## Round 4 · Night watch restyle
+
+[Desktop opening before](round-3-after/desktop-opening.png) was legible but read as a generic blue dashboard. The flood and the answer used the same cool palette, so the alert didn't feel different from the mail it was rescued from.
+
+Move to a dark night-sky theme after the Qyverix Mail reference on Dribbble. Set the headline and the verbatim line in Instrument Serif, put labels in JetBrains Mono, and give the alert a warm paper sheet with a lamp glow so it is the only warm object on screen. Keep every interaction, test hook and reduced-motion rule.
+
+[Desktop opening after](round-4-after/desktop-opening.png) · [Desktop result after](round-4-after/desktop-found.png) · [Phone result after](round-4-after/phone-360-found.png)
