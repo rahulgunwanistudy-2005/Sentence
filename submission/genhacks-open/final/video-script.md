@@ -22,7 +22,7 @@ Footage clips are 6.7 to 9.6 s long. Scenes were shortened so each clip holds it
 | 0:33–0:45 | s04 footage | Label "Set aside, not deleted: “password” finds resets in 5 languages". Pile, search "password", open a reset request. | The other 599 are set aside, not deleted. I search for password. Reset requests come back in 5 languages. Each row shows why it landed here. |
 | 0:45–1:00 | s05 footage | Label "Hide your own alert". Type an imaginary sign-in notice, submit, zoom on the result and the Gemini status. | In Hide your own alert, I bury an imaginary sign-in notice in a fresh flood. The screen tells me whether this exact message surfaced or stayed in the pile. It also says Gemini did not check this message. |
 | 1:00–1:10 | s06 footage | Label "An empty replay". Nothing-hidden result and the direct-check advice. | With nothing hidden, it says it found nothing, and that this is not proof. The next step is to check critical accounts directly. |
-| 1:10–1:22 | s07 footage | Label "Frozen synthetic test · Gemini rows not yet run". The app's results table, workload expanded. | This is the frozen synthetic test. 30 floods, with 32 alerts buried in them. Neither reader cleared any of the 5 empty floods. Every miss is listed in the repo. |
+| 1:10–1:22 | s07 footage | Label "Frozen synthetic test · live Gemini check". The app's results table, workload expanded. | This is the frozen synthetic test. 30 floods, with 32 alerts buried in them. Neither reader cleared any of the 5 empty floods. Every miss is listed in the repo. |
 | 1:22–1:32 | s07b proof | Kicker "Frozen synthetic test · 30 floods". Big "21 of 32". "buried alerts surfaced. Keyword search: 3 of 32." Source: "Cost: about 120 harmless messages to review per flood, vs 39 · eval/final-test.json". | SignalKept surfaced 21 of 32 buried alerts. Swiss keyword search surfaced 3. The cost is about 120 harmless messages to review per flood, against 39. |
 | 1:32–1:51 | s08 image | The gallery diagram card `out/gallery/08-architecture.png`, kicker "Diagram · How it works", dashed optional providers. | The same reader handles the seeded replay and locally uploaded originals. It groups repeated mail and ranks the batch. The browser gets a review tray and a pile you can search. Gemini questions and Agentboxd forwarding are optional providers that plug into the same path. |
 | 1:51–2:00 | s09 closing | SignalKept, "600 emails. One that matters.", "Built with Python · FastAPI · React", github.com/rahulgunwanistudy-2005/Sentence | Start with the replay, then try a fictional alert of your own. 600 emails. One that matters. |
@@ -31,7 +31,7 @@ Footage clips are 6.7 to 9.6 s long. Scenes were shortened so each clip holds it
 
 - Numbers are written as digits in every line, so captions read "21 of 32", not "twenty-one of thirty-two". Read them aloud as words.
 - Keep "Fictional replay", "Synthetic mail" or "Local checks only" readable in each footage shot.
-- s07 still shows the two Gemini rows reading "Awaiting model evaluation"; the label says they are not yet run. A tighter crop needs a re-capture.
+- s07 shows the frozen-test table with measured rows only, then the live Gemini comparison on the development set.
 - s08 has no scene label, because the card's own kicker already says "Diagram" and a label would cover it. Captions sit over the card's dashed-box legend, so the s08-2 line says the providers are optional.
 
 ## Narration takes

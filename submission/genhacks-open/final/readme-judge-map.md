@@ -1,6 +1,6 @@
 ## For judges
 
-**SignalKept** finds the bank or login alert hidden in a flood of sign-up emails and shows its original line. Code: this repository. Live demo: https://signalkept.deployxa.online. The hosted video is pending.
+**SignalKept** finds the bank or login alert hidden in a flood of sign-up emails and shows its original line. Code: this repository. Live demo: https://signalkept.deployxa.online.
 
 **Quick test after setup.** Run `make setup` and `make run`. Once the app opens, choose **Find the alert** and read the fictional transfer line. Open **Review 599 set aside** and search for "password". Replay needs no account or key. Select **How well it works** to compare alert recovery and review workload.
 

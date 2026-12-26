@@ -15,7 +15,7 @@ make run
 
 Open [SignalKept locally](http://127.0.0.1:8000), choose **Find the alert**, and open the set-aside pile. Try the empty and several-alert scenarios, or write a fictional message and see whether it surfaces.
 
-Or try the hosted demo: [signalkept.deployxa.online](https://signalkept.deployxa.online). It runs on Deployxa with uploads turned off. The replay requires no account. The hosted submission video is pending. [Submission pack](submission/genhacks-open/README.md)
+Or try the hosted demo: [signalkept.deployxa.online](https://signalkept.deployxa.online). It runs on Deployxa with uploads turned off. The replay requires no account. [Submission pack](submission/genhacks-open/README.md)
 
 ## Results
 

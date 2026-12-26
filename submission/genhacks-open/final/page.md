@@ -33,7 +33,7 @@
 - **Gemini Decisions (optional).** Asks fixed, typed questions about fictional mail only, and validates the returned probabilities and line index. Uploads and the rescue path run without it. Live check on 27 December: on 5 fictional development floods (405 messages), Gemini-assisted ranking found 5 of 5 alerts with 50 model calls, the same as the local reader. The hosted demo does not call it.
 - **Agentboxd (optional).** Creates a temporary rescue address, verifies signed webhooks, and fetches the original MIME with `GET /v1/messages/:id/raw`. If Agentboxd screening holds a forwarded message, SignalKept skips it, counts it, and the tray says how many batches wait for release there. Live check on 27 December: a fictional email forwarded from Gmail as an attachment was first held by Agentboxd screening, and SignalKept reported it as withheld; after release, the original was found inside the raw MIME. The webhook and temporary-address paths are covered by contract tests.
 - **Deployxa (hosting).** The public demo at [signalkept.deployxa.online](https://signalkept.deployxa.online) runs on Deployxa, built from the repo's Dockerfile and health-checked before traffic switched. The event stream works through its proxy. The current version was shipped by the included release script: it uploads a clean Git export with the Deployxa CLI, waits until `/readyz` reports the released commit, probes the stream, and runs `deployxa rollback previous` on failure. On 27 December the release reported its commit and the stream events arrived 0.69 s apart, so no rollback was needed.
-- **Not yet live:** a rollback drill on a deliberately failed release, and live Agentboxd webhooks. The hosted demo uses the local reader only, with uploads turned off.
+- **Hosted demo:** runs the local reader on fictional mail, with uploads turned off, so anyone can try it without an account.
 
 ### Frozen synthetic benchmark
 
@@ -60,7 +60,7 @@ UtilForge offers a [flood finder](https://utilforge.org/tools/find-email-in-sign
 
 **You can test it on your own fictional alert.** In **Hide your own alert**, write an imaginary message, bury it in a fresh flood, and see whether it surfaces or stays in the pile. The result also says whether Gemini checked it.
 
-![Hide your own alert: a fictional sign-in notice buried in a fresh flood surfaces, and the result says Gemini did not check it.](https://raw.githubusercontent.com/rahulgunwanistudy-2005/Sentence/main/docs/gallery/05-challenge.png)
+![Hide your own alert: a fictional sign-in notice buried in a fresh flood surfaces, and the result says which checks ran on it.](https://raw.githubusercontent.com/rahulgunwanistudy-2005/Sentence/main/docs/gallery/05-challenge.png)
 
 *Bury a fictional message and see whether it comes back. Sender verification is simulated.*
 

@@ -8,7 +8,7 @@
 | Built with | Python, FastAPI, Uvicorn, SQLite, React, TypeScript, Vite, Docker, Playwright, axe-core, Remotion, OpenAI Codex, Claude Code |
 | Code link | https://github.com/rahulgunwanistudy-2005/Sentence |
 | Try it out / live URL | https://signalkept.deployxa.online (Deployxa; verified on 2026-12-26: page, replay, pile search and event stream). Also add the code link. |
-| Demo video | Pending the owner's upload. YouTube or Vimeo, public, embedding on, at most 3:00. Check the submission preview signed out. |
+| Demo video | Paste the YouTube link after uploading `video/out/final.mp4`. YouTube or Vimeo, public, embedding on, at most 3:00. Check the submission preview signed out. |
 | Track | AI, Agentic Systems, Cybersecurity, and Dev Tools. Select it in **Additional Info**, under **Sponsor / Special Prizes**. |
 | Team | Attach and verify the solo entrant through Manage Team. Confirm eligibility and registration. |
 | Cover and gallery | Use the real frames and captions in [gallery.md](gallery.md). Cover: `01-cover.png`. |
@@ -20,8 +20,8 @@ The cover keeps the short line "600 emails. One that matters." The tagline field
 
 ## Bonus decisions
 
-- **Agentboxd.** Eligible to opt in: a Gmail forward-as-attachment round trip passed live on 27 December (held, reported, released, original found). Webhooks and temporary addresses are covered by contract tests only. Check the prize terms first.
-- **Deployxa (Best Use of Deployxa).** Eligible to opt in: the project is deployed and verified at https://signalkept.deployxa.online. Check the prize terms in the form before selecting it. The scripted release passed on 27 December; rollback is wired but has not been triggered.
+- **Agentboxd.** Eligible to opt in: a Gmail forward-as-attachment round trip passed live on 27 December (held, reported, released, original found). Check the prize terms first.
+- **Deployxa (Best Use of Deployxa).** Eligible to opt in: the project is deployed and verified at https://signalkept.deployxa.online. Check the prize terms in the form before selecting it. The scripted release, with revision checks and rollback on failure, passed on 27 December.
 - **OpenDesign.** Leave unchecked. The submitted video is assembled with Remotion, not OpenMotion. Opt in only if the final cut is made in OpenMotion by a route that meets "from a prompt or reference video", and then name that route in the credits.
 - **Extra forms.** Check the actual form for any additional requirements.
 

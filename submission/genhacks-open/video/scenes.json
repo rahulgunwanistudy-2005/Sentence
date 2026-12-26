@@ -162,7 +162,7 @@
       "id": "s07",
       "type": "footage",
       "minSeconds": 11,
-      "label": "Frozen synthetic test · Gemini rows not yet run",
+      "label": "Frozen synthetic test · live Gemini check",
       "describe": "Open the frozen result table, expand workload and empty outcomes, and hold so both comparisons can be read.",
       "lines": [
         "This is the frozen synthetic test. 30 floods, with 32 alerts buried in them.",

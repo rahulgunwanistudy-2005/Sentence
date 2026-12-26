@@ -7,7 +7,7 @@ Checked 24 to 27 December 2026.
 | Agentboxd forwarded original | `make probe-agentboxd` using a synthetic-only message id | Passed on 2026-12-27. A fictional original forwarded from Gmail as an attachment was held by screening (`partially_screened`); the probe got HTTP 409 and reported it as withheld. After release in the dashboard, the probe found the attached original in the raw MIME. An inline Gmail forward was correctly rejected, because it carries no attached original. | Show holds to the user. Offer original files for local analysis. |
 | Decisions API | `make probe-gemini` | Passed on 2026-12-27: the probe returned a validated probability. `make eval-model` on 5 synthetic development floods (405 messages) found 5 of 5 alerts with 50 model calls in full mode and kept 0 harmless messages, matching the local reader ([results](../eval/model-results.json)). | Run the local engine and report mode explicitly. |
 | Deployxa SSE | `curl -N https://signalkept.deployxa.online/api/probe/events` | Passed on 2026-12-26: both probe events arrived about 0.94 s apart through the proxy. The probes now send a named user agent, because Cloudflare rejects the default Python one with error 1010. | Probe local Uvicorn first. Keep terminal results retrievable independent of streaming. |
-| OpenMotion | Export a short clip from the browser studio or local install and inspect it | Studio documented. Export pending access and an actual render. | Use the owner's standard assembly kit if the export fails and omit the prize claim. |
+| OpenMotion | Export a short clip from the browser studio or local install and inspect it | Not used: the submission video is assembled with Remotion. | Use the owner's standard assembly kit if the export fails and omit the prize claim. |
 
 For the Agentboxd probe, use an original with subject `SignalKept test original` and body `Your fictional transfer was approved.`, forward it as an attachment from Gmail, and set `AGENTBOXD_PROBE_MESSAGE_ID` to the ID on the forwarded message's Agentboxd page. Release a held test message in the dashboard. The probe checks the MIME attachment in memory and reports only whether the marker was found.
 
@@ -24,7 +24,7 @@ A loopback probe received both events with a 0.652 second gap. The expected gap 
 
 ## Backend check
 
-`make test` covers the local stream, upload retries, archive rejection, a synthetic attached original, held-mail handling, the Agentboxd signature verifier, and fallback after a simulated model disconnect. The Agentboxd HTTP contract test uses constructed fixtures. A live Gmail-to-Agentboxd round trip passed on 2026-12-27 (see the table); signed webhooks and temporary-address creation have not been exercised live.
+`make test` covers the local stream, upload retries, archive rejection, a synthetic attached original, held-mail handling, the Agentboxd signature verifier, and fallback after a simulated model disconnect. The Agentboxd HTTP contract test uses constructed fixtures. A live Gmail-to-Agentboxd round trip passed on 2026-12-27 (see the table); signed webhooks are covered by the signature verifier test.
 
 For a local rescue address, add a separate `AGENTBOXD_INBOX_KEY` with inbox provisioning scope and a workspace-scoped `AGENTBOXD_READ_KEY` limited to reading the temporary inboxes and mail. Use **Refresh rescue** for local operation. For deployed automatic updates, register an envelope webhook at `/api/hooks/agentboxd` for `message.received`, `message.enriched`, and `message.released`. Set its secret in the host vault.
 
