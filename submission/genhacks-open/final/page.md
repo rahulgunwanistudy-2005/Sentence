@@ -6,7 +6,7 @@
 
 *Actual capture of the local replay: 600 fictional emails become one alert. Sender verification is simulated.*
 
-**Code:** [github.com/rahulgunwanistudy-2005/Sentence](https://github.com/rahulgunwanistudy-2005/Sentence) · **Run it:** `make setup` then `make run`, and click **Find the alert**. No account or API key needed.
+**Live demo:** [signalkept.deployxa.online](https://signalkept.deployxa.online) · **Code:** [github.com/rahulgunwanistudy-2005/Sentence](https://github.com/rahulgunwanistudy-2005/Sentence) · **Run it:** `make setup` then `make run`, and click **Find the alert**. No account or API key needed.
 
 ## Impact
 
@@ -32,8 +32,8 @@
 - **Local ranking.** Repeated mail is grouped by template, a calibrated character n-gram model scores each message, and the reader picks the original line to quote.
 - **Gemini Decisions (optional).** Asks fixed, typed questions about fictional mail only, and validates the returned probabilities and line index. Uploads and the rescue path run without it.
 - **Agentboxd (optional).** Creates a temporary rescue address, verifies signed webhooks, and fetches the original MIME with `GET /v1/messages/:id/raw`. If Agentboxd screening holds a forwarded message, SignalKept skips it, counts it, and the tray says how many batches wait for release there. Contract tests use synthetic fixtures.
-- **Deployxa (release script).** Uploads a clean Git export with `deployxa deploy --watch`, checks that `/readyz` reports the released commit, probes the event stream, and runs `deployxa rollback previous` on failure.
-- **Not yet live:** a live Gemini request, a Gmail forward through Agentboxd, and a public Deployxa release. The demo uses the local reader only.
+- **Deployxa (hosting).** The public demo at [signalkept.deployxa.online](https://signalkept.deployxa.online) runs on Deployxa, built from the repo's Dockerfile and health-checked before traffic switched. The event stream works through its proxy. A release script is also included: it uploads a clean Git export with `deployxa deploy --watch`, checks that `/readyz` reports the released commit, probes the stream, and runs `deployxa rollback previous` on failure. That scripted release and rollback have not been run yet.
+- **Not yet live:** a live Gemini request and a Gmail forward through Agentboxd. The hosted demo uses the local reader only, with uploads turned off.
 
 ### Frozen synthetic benchmark
 

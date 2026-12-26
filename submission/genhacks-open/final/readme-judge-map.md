@@ -1,6 +1,6 @@
 ## For judges
 
-**SignalKept** finds the bank or login alert hidden in a flood of sign-up emails and shows its original line. Code: this repository. The hosted video and a public live link are pending.
+**SignalKept** finds the bank or login alert hidden in a flood of sign-up emails and shows its original line. Code: this repository. Live demo: https://signalkept.deployxa.online. The hosted video is pending.
 
 **Quick test after setup.** Run `make setup` and `make run`. Once the app opens, choose **Find the alert** and read the fictional transfer line. Open **Review 599 set aside** and search for "password". Replay needs no account or key. Select **How well it works** to compare alert recovery and review workload.
 
@@ -15,4 +15,4 @@
 
 - [Gemini Decisions](signalkept/adapters/gemini.py#L105) asks fixed questions about fictional mail only.
 - Agentboxd: [temporary inboxes and raw originals](signalkept/adapters/agentboxd.py#L70-L101), [webhook intake](signalkept/web/app.py#L378), [held-mail counting](signalkept/adapters/agentboxd.py#L122-L131) and the [tray notice](frontend/src/Tray.tsx#L127-L128). The [Agentboxd test](tests/test_backend.py#L117) uses a synthetic fixture.
-- Deployxa: the release script packages a clean export and [checks the release](scripts/release.py#L54-L68), with rollback on failure.
+- Deployxa: hosts the [live demo](https://signalkept.deployxa.online), built from the Dockerfile. The release script (not yet run) packages a clean export and [checks the release](scripts/release.py#L54-L68), with rollback on failure.

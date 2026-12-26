@@ -66,7 +66,7 @@
     <div class="shot" style="height:500px"><img src="../video/raw/shots/payoff-tray.png" alt="SignalKept review tray showing one surfaced alert"></div>
     <p class="cap">Actual capture of the local replay. Fictional mail; sender verification is simulated.</p>
   </div>
-  <div class="foot"><span><b>github.com/rahulgunwanistudy-2005/Sentence</b></span><span>Run locally: make setup · make run</span></div>
+  <div class="foot"><span>Live demo: <b>signalkept.deployxa.online</b></span><span>Code: <b>github.com/rahulgunwanistudy-2005/Sentence</b></span></div>
 </section>
 
 <!-- 2. Problem -->
@@ -144,7 +144,7 @@
 <!-- 6. How it works -->
 <section class="page" style="padding:40px 64px">
   <div class="shot" style="width:837px;height:558px;margin:0 auto;border-radius:16px"><img src="../video/out/gallery/08-architecture.png" alt="Architecture diagram" style="object-fit:contain"></div>
-  <p class="cap" style="margin:12px auto 0;max-width:837px">Diagram. Solid boxes run today; dashed boxes are optional providers (Agentboxd rescue addresses, Gemini typed questions) whose live checks are pending. Release automation for Deployxa is scripted and not yet run publicly.</p>
+  <p class="cap" style="margin:12px auto 0;max-width:837px">Diagram. Solid boxes run today; dashed boxes are optional providers (Agentboxd rescue addresses, Gemini typed questions) whose live checks are pending. The public demo is hosted on Deployxa; its scripted release and rollback have not been run yet.</p>
   <div class="foot"><span>Python · FastAPI · SQLite · React · TypeScript · Docker</span><span>6 / 8</span></div>
 </section>
 
@@ -189,6 +189,7 @@
     <div class="box">
       <h3>Works today</h3>
       <ul class="clean" style="gap:8px;font-size:14.5px">
+        <li>Public demo on Deployxa, health-checked</li>
         <li>Seeded replay in three scenarios</li>
         <li>Local reading of uploaded .eml / .mbox</li>
         <li>Searchable set-aside pile with reasons</li>
@@ -202,14 +203,14 @@
       <ul class="clean" style="gap:8px;font-size:14.5px">
         <li>Live Gemini comparison on synthetic mail</li>
         <li>A Gmail forward through an Agentboxd rescue address</li>
-        <li>A public Deployxa release with revision and stream probes</li>
+        <li>Run the scripted Deployxa release, with revision checks and rollback</li>
         <li>A blind author set written by people outside the project</li>
       </ul>
     </div>
     <div class="box">
       <h3>Try it</h3>
-      <p style="font-size:14.5px;margin-bottom:10px"><code>make setup</code><br><code>make run</code></p>
-      <p style="font-size:14.5px">Open <strong>127.0.0.1:8000</strong>, click <strong>Find the alert</strong>, then <strong>Review 599 set aside</strong>.</p>
+      <p style="font-size:14.5px;margin-bottom:10px">Live: <strong>signalkept.deployxa.online</strong> (hosted on Deployxa)</p>
+      <p style="font-size:14.5px">Click <strong>Find the alert</strong>, then <strong>Review 599 set aside</strong>. Locally: <code>make setup</code> · <code>make run</code>.</p>
       <p style="font-size:14.5px;margin-top:10px">Code: <strong>github.com/rahulgunwanistudy-2005/Sentence</strong></p>
     </div>
   </div>

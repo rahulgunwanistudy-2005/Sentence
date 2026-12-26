@@ -7,7 +7,7 @@
 | Project story | Paste [page.md](page.md) as is. Its images load from `raw.githubusercontent.com/rahulgunwanistudy-2005/Sentence/main/docs/...`. Check the preview: if an image does not render, upload the same file from `docs/` at that spot. |
 | Built with | Python, FastAPI, Uvicorn, SQLite, React, TypeScript, Vite, Docker, Playwright, axe-core, Remotion, OpenAI Codex, Claude Code |
 | Code link | https://github.com/rahulgunwanistudy-2005/Sentence |
-| Try it out / live URL | Pending a verified public deployment. Until then leave it empty or reuse the code link; the README gives `make setup` and `make run`. |
+| Try it out / live URL | https://signalkept.deployxa.online (Deployxa; verified on 2026-12-26: page, replay, pile search and event stream). Also add the code link. |
 | Demo video | Pending the owner's upload. YouTube or Vimeo, public, embedding on, at most 3:00. Check the submission preview signed out. |
 | Track | AI, Agentic Systems, Cybersecurity, and Dev Tools. Select it in **Additional Info**, under **Sponsor / Special Prizes**. |
 | Team | Attach and verify the solo entrant through Manage Team. Confirm eligibility and registration. |
@@ -21,7 +21,7 @@ The cover keeps the short line "600 emails. One that matters." The tagline field
 ## Bonus decisions
 
 - **Agentboxd.** Leave unchecked until a live forwarded-original round trip is verified. Current evidence covers the adapter, held-mail counting and contract tests.
-- **Deployxa.** Leave unchecked until a public release is deployed and verified. Current evidence covers the local container and release script.
+- **Deployxa (Best Use of Deployxa).** Eligible to opt in: the project is deployed and verified at https://signalkept.deployxa.online. Check the prize terms in the form before selecting it. The scripted release and rollback have not been run.
 - **OpenDesign.** Leave unchecked. The submitted video is assembled with Remotion, not OpenMotion. Opt in only if the final cut is made in OpenMotion by a route that meets "from a prompt or reference video", and then name that route in the credits.
 - **Extra forms.** Check the actual form for any additional requirements.
 

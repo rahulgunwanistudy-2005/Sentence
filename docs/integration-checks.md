@@ -6,7 +6,7 @@ Checked 24 December 2026.
 |---|---|---|---|
 | Agentboxd forwarded original | `make probe-agentboxd` using a synthetic-only message id | API docs confirm raw MIME and the screening hold for forwards. Live check requires a read key and the Gmail forward. | Show holds to the user. Offer original files for local analysis. |
 | Decisions API | `make probe-gemini` | Docs confirm Gemini Decision 2, SDK 3.2+ and v1beta. Free quota is account-dependent. Requires a key. | Run the local engine and report mode explicitly. |
-| Deployxa SSE | `make probe-sse URL=https://<project>.deployxa.online` | Deployxa documents support for SSE. First hosted check requires approval and an account. | Probe local Uvicorn first. Keep terminal results retrievable independent of streaming. |
+| Deployxa SSE | `curl -N https://signalkept.deployxa.online/api/probe/events` | Passed on 2026-12-26: both probe events arrived about 0.94 s apart through the proxy. The Python probe gets Cloudflare error 1010 for its default user agent, so use curl or a browser. | Probe local Uvicorn first. Keep terminal results retrievable independent of streaming. |
 | OpenMotion | Export a short clip from the browser studio or local install and inspect it | Studio documented. Export pending access and an actual render. | Use the owner's standard assembly kit if the export fails and omit the prize claim. |
 
 For the Agentboxd probe, use an original with subject `SignalKept test original` and body `Your fictional transfer was approved.`, forward it as an attachment from Gmail, and set `AGENTBOXD_PROBE_MESSAGE_ID` to the ID on the forwarded message's Agentboxd page. Release a held test message in the dashboard. The probe checks the MIME attachment in memory and reports only whether the marker was found.
@@ -31,6 +31,8 @@ For a local rescue address, add a separate `AGENTBOXD_INBOX_KEY` with inbox prov
 Optional trusted-person notices need a separate send and draft key, `AGENTBOXD_NOTIFY_INBOX_ID` for a sending inbox, and `AGENTBOXD_NOTIFY_TO` with the approved recipient addresses. Temporary rescue inboxes receive only.
 
 ## First deployment
+
+The public demo has run at https://signalkept.deployxa.online since 2026-12-26. It was created in the Deployxa dashboard from the public Git URL; Deployxa detected the Dockerfile, picked port 8000 from `EXPOSE`, and health-checked the container before switching traffic. A signed-out browser check passed the replay, the pile search and the event stream. The scripted release below has not been run yet.
 
 Configure the Deployxa project for Dockerfile builds on port 8000 with `/readyz` as the health endpoint. Add the provider keys in the project vault. In GitHub's production environment, set the scoped `DEPLOYXA_TOKEN` secret and the `DEPLOYXA_PROJECT_ID` and `DEPLOYXA_URL` variables. Run the release workflow after the owner's approval. After the first healthy deployment, enable `DEPLOYXA_AUTO_RELEASE=1` if subsequent passing commits should release automatically.
 
