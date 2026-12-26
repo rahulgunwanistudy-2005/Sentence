@@ -13,6 +13,8 @@ from urllib.request import Request, urlopen
 
 TEST_SUBJECT = "SignalKept test original"
 TEST_LINE = "Your fictional transfer was approved."
+# Cloudflare in front of the hosted demo rejects the default Python-urllib agent.
+USER_AGENT = "signalkept-probe/1.0"
 
 
 def agentboxd() -> dict[str, object]:
@@ -76,7 +78,10 @@ def gemini() -> dict[str, object]:
 
 def sse(url: str) -> dict[str, object]:
     times: list[float] = []
-    with urlopen(f"{url.rstrip('/')}/api/probe/events", timeout=8) as response:
+    request = Request(
+        f"{url.rstrip('/')}/api/probe/events", headers={"User-Agent": USER_AGENT}
+    )
+    with urlopen(request, timeout=8) as response:
         if response.headers.get_content_type() != "text/event-stream":
             raise SystemExit("Expected text/event-stream.")
         for value in (b"data: 1", b"data: 2"):

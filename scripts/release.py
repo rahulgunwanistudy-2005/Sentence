@@ -11,9 +11,9 @@ import tempfile
 import time
 from pathlib import Path
 from urllib.parse import urlsplit
-from urllib.request import urlopen
+from urllib.request import Request, urlopen
 
-from scripts.probes import sse
+from scripts.probes import USER_AGENT, sse
 
 RELEASE_FILES = (
     "Dockerfile",
@@ -46,8 +46,12 @@ def export(destination: Path) -> str:
     return commit
 
 
+def fetch(url: str) -> Request:
+    return Request(url, headers={"User-Agent": USER_AGENT})
+
+
 def ready(url: str) -> dict[str, str]:
-    with urlopen(f"{url}/readyz", timeout=8) as response:
+    with urlopen(fetch(f"{url}/readyz"), timeout=8) as response:
         return json.load(response)
 
 
@@ -58,7 +62,7 @@ def smoke(url: str, commit: str) -> dict[str, object]:
             result = ready(url)
             if result.get("status") != "ready" or result.get("commit") != commit:
                 raise ValueError("Live commit does not match the release.")
-            with urlopen(url, timeout=8) as response:
+            with urlopen(fetch(url), timeout=8) as response:
                 if b"<title>SignalKept" not in response.read(128_000):
                     raise ValueError("Frontend did not load.")
             return {**sse(url), "commit": commit, "frontend": "ready"}
