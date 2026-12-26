@@ -98,11 +98,18 @@ test('uploads an original and exposes the measured evidence', async ({ page }, i
   await expect(page.getByText('Sender unconfirmed')).toBeVisible()
   await expect(page.getByText('Local checks only')).toBeVisible()
   await page.getByRole('link', { name: 'How well it works' }).click()
-  await expect(page.getByRole('table')).toBeVisible()
+  const benchmark = page.getByRole('region', { name: 'Benchmark comparison' })
+  await expect(benchmark.getByRole('table')).toBeVisible()
   const file = await (await page.request.get('/api/evaluation')).json()
   const baseline = (file.final_test ?? file).modes.swiss_keywords.alerts
-  await expect(page.getByRole('row', { name: /Swiss keyword/ }))
+  await expect(benchmark.getByRole('row', { name: /Swiss keyword/ }))
     .toContainText(`${baseline.found} of ${baseline.total}`)
+  if (file.live_model_comparison) {
+    const live = file.live_model_comparison.modes.full
+    await expect(page.getByRole('region', { name: 'Live Gemini comparison' })
+      .getByRole('row', { name: /SignalKept with Gemini/ }))
+      .toContainText(`${live.alerts.found} of ${live.alerts.total}`)
+  }
   await axe(page)
   await capture(page, info, 'evidence')
 })

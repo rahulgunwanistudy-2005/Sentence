@@ -85,6 +85,11 @@ export interface Report {
   out_of_distribution?: { mails_read: number; local_kept: Interval; swiss_kept: Interval }
   first_pass_performance?: { cpu: string; messages_per_trial: number; median_ms: Estimate; worst_ms: number }
   browser_performance?: { viewports: Record<string, { n: number; median_ms: number; worst_ms: number }> }
+  live_model_comparison?: {
+    floods: number
+    messages: number
+    modes: Record<string, ModeReport & { model_calls?: number }>
+  }
 }
 
 export interface ListResult {

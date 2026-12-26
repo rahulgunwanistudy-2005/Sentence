@@ -52,6 +52,7 @@ export default function Evidence() {
   }, [])
 
   const display = report?.final_test ?? report
+  const live = report?.live_model_comparison
   const local = display?.modes.local
   return (
     <section className="detail-panel evidence" aria-labelledby="proof-title" data-demo="evaluation">
@@ -72,19 +73,35 @@ export default function Evidence() {
               </tr></thead>
               <tbody>{modes.map(([key, name]) => {
                 const mode = display.modes[key]
-                return (
+                return mode?.alerts && (
                   <tr key={key}>
                     <th scope="row">{name}</th>
-                    {mode?.alerts ?
-                      <>
-                        <td>{mode.alerts.found} of {mode.alerts.total}</td>
-                        <td>{interval(mode.alerts)}</td>
-                      </> : <td colSpan={2}>Awaiting model evaluation</td>}
+                    <td>{mode.alerts.found} of {mode.alerts.total}</td>
+                    <td>{interval(mode.alerts)}</td>
                   </tr>
                 )
               })}</tbody>
             </table>
           </div>
+          {live && (
+            <div className="table-scroll" tabIndex={0} role="region" aria-label="Live Gemini comparison">
+              <table>
+                <caption>Live Gemini comparison on the synthetic development set
+                  ({live.floods} floods, {live.messages} emails)</caption>
+                <thead><tr><th scope="col">Method</th><th scope="col">Buried alerts</th>
+                  <th scope="col">Gemini calls</th></tr></thead>
+                <tbody>{modes.map(([key, name]) => {
+                  const mode = live.modes[key]
+                  return mode?.alerts && (
+                    <tr key={key}><th scope="row">{name}</th>
+                      <td>{mode.alerts.found} of {mode.alerts.total}</td>
+                      <td>{mode.model_calls ?? 0}</td>
+                    </tr>
+                  )
+                })}</tbody>
+              </table>
+            </div>
+          )}
           <p className="muted">Counting an alert includes anything surfaced for manual review.
             The benchmark uses fictional mail. It does not estimate accuracy on your inbox.</p>
           <details className="breakdown">
