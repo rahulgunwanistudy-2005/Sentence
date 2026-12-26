@@ -1,8 +1,10 @@
 import { useEffect, useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import '@fontsource-variable/manrope'
-import '@fontsource/barlow-condensed/latin-600.css'
-import '@fontsource/barlow-condensed/latin-700.css'
+import '@fontsource/instrument-serif/latin-400.css'
+import '@fontsource/instrument-serif/latin-400-italic.css'
+import '@fontsource/jetbrains-mono/latin-500.css'
+import '@fontsource/jetbrains-mono/latin-600.css'
 import { appError, post, read } from './api'
 import type { Config, RescueRef, Scenario, Snapshot } from './api'
 import Tray from './Tray'
@@ -194,8 +196,8 @@ function App() {
             <section className="workbench" data-demo="opening">
               <div className={`opening${active?.phase === 'done' ? ' is-finished' : ''}`}>
                 <p className="source-label"><span aria-hidden="true" />Fictional replay</p>
-                <h1>600 emails.<br />One that<br className="desktop-break" /> matters.</h1>
-                <p className="lede">Find the real alert buried in a flood of sign-up emails.</p>
+                <h1>600 emails.<br /><em>One that<br className="desktop-break" /> matters.</em></h1>
+                <p className="lede">Find the real alert buried in a flood of <span className="nowrap">sign-up</span> emails.</p>
                 <button className={active?.phase === 'done' ? 'outline-button' : 'primary-button'} type="button" data-demo="start-replay" aria-disabled={busy}
                   onClick={() => void startReplay()}>
                   {busy ? 'Reading the inbox…' : active?.phase === 'done' ? 'Read the flood again' : 'Find the alert'}
