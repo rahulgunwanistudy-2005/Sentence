@@ -9,10 +9,10 @@
     "width": 1920,
     "height": 1080,
     "brand": {
-      "bg": "#f0f4fc",
-      "fg": "#17243e",
-      "accent": "#264fcc",
-      "muted": "#415573"
+      "bg": "#090d27",
+      "fg": "#eef0ff",
+      "accent": "#ffc46b",
+      "muted": "#aab1d8"
     },
     "voice": {
       "mode": "own"
@@ -24,24 +24,34 @@
     "thumbnailShot": "raw/shots/payoff.png",
     "gallery": [
       {
+        "shot": "raw/shots/opening.png",
+        "kicker": "The flood",
+        "caption": "600 fictional emails. One of them matters."
+      },
+      {
         "shot": "raw/shots/payoff.png",
-        "kicker": "Original line",
-        "caption": "One reviewable alert in the fictional inbox."
+        "kicker": "The original line",
+        "caption": "One alert surfaces, quoted word for word."
       },
       {
         "shot": "raw/shots/pile.png",
-        "kicker": "Set aside",
-        "caption": "See what went into the pile and why."
+        "kicker": "Set aside, not deleted",
+        "caption": "Search the other 599 and see why each landed there."
+      },
+      {
+        "shot": "raw/shots/challenge.png",
+        "kicker": "Hide your own alert",
+        "caption": "Bury a fictional message and watch it come back."
       },
       {
         "shot": "raw/shots/empty.png",
-        "kicker": "Empty replay",
-        "caption": "Check critical accounts directly when no alert surfaces."
+        "kicker": "Honest empty result",
+        "caption": "No alert found is not proof. Check the account directly."
       },
       {
         "shot": "raw/shots/benchmark-expanded.png",
         "kicker": "Frozen test",
-        "caption": "More alerts surfaced and more harmless mail to review."
+        "caption": "21 of 32 alerts surfaced vs 3 of 32 for keyword search."
       }
     ]
   },

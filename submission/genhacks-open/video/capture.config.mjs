@@ -9,8 +9,8 @@ export default {
   browser: 'chrome',
   viewport: { width: 1920, height: 1080 },
   deviceScaleFactor: 1,
-  colorScheme: 'light',
-  rippleColor: '#264FCC',
+  colorScheme: 'dark',
+  rippleColor: '#FFC46B',
   scenes: {
     s03: {
       start: '/',
@@ -63,6 +63,7 @@ export default {
         { do: 'click', sel: 'input[name=consent]' },
         { do: 'click', sel: '[data-demo="challenge-submit"]' },
         { do: 'waitFor', sel: '[data-demo="challenge-result"]' },
+        { do: 'wait', ms: 700 },
         { do: 'mark', sel: '[data-demo="challenge-result"]' },
         { do: 'screenshot', name: 'challenge' },
         { do: 'wait', ms: 2200 },
@@ -75,7 +76,9 @@ export default {
         await helpers.click(replay)
         await page.locator(result).waitFor()
         await helpers.wait(850)
+        await page.evaluate(() => { const c = document.getElementById('__vk_cursor'); if (c) c.style.visibility = 'hidden' })
         await page.screenshot({ path: new URL('./raw/shots/empty.png', import.meta.url).pathname })
+        await page.evaluate(() => { const c = document.getElementById('__vk_cursor'); if (c) c.style.visibility = 'visible' })
         await helpers.wait(2600)
       },
     },
@@ -89,7 +92,9 @@ export default {
         { do: 'click', sel: 'summary:has-text("Messages kept and empty floods")' },
         { do: 'wait', ms: 1900 },
         { do: 'scroll', dy: 370 },
-        { do: 'wait', ms: 1200 },
+        { do: 'wait', ms: 600 },
+        { do: 'screenshot', name: 'benchmark-expanded' },
+        { do: 'wait', ms: 600 },
       ],
     },
   },
