@@ -31,6 +31,9 @@ RELEASE_FILES = (
     "frontend/src",
 )
 
+SMOKE_ATTEMPTS = 60
+SMOKE_INTERVAL = 10
+
 
 def export(destination: Path) -> str:
     commit = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
@@ -57,7 +60,8 @@ def ready(url: str) -> dict[str, str]:
 
 def smoke(url: str, commit: str) -> dict[str, object]:
     last_error: Exception | None = None
-    for _ in range(8):
+    # The CLI upload returns before the build finishes, so poll for up to ten minutes.
+    for _ in range(SMOKE_ATTEMPTS):
         try:
             result = ready(url)
             if result.get("status") != "ready" or result.get("commit") != commit:
@@ -68,7 +72,7 @@ def smoke(url: str, commit: str) -> dict[str, object]:
             return {**sse(url), "commit": commit, "frontend": "ready"}
         except (OSError, ValueError, SystemExit) as error:
             last_error = RuntimeError(type(error).__name__)
-            time.sleep(3)
+            time.sleep(SMOKE_INTERVAL)
     raise RuntimeError("Release smoke check failed.") from last_error
 
 
@@ -93,6 +97,10 @@ def deploy(destination: Path, commit: str) -> None:
             previous = revision
     except (OSError, ValueError):
         pass
+    # Rollback aliases resolve through a linked folder, so link the export.
+    link = destination / ".deployxa"
+    link.mkdir(exist_ok=True)
+    (link / "config.json").write_text(json.dumps({"projectId": project}))
     login = subprocess.run(
         ["deployxa", "login", "--token", token],
         cwd=destination,
@@ -103,16 +111,17 @@ def deploy(destination: Path, commit: str) -> None:
     if login.returncode != 0:
         raise SystemExit("Deployxa CLI authentication failed.")
     try:
+        # CLI 1.0.8 treats --watch as a file watcher that never deploys, so upload once.
         rollout = subprocess.run(
-            ["deployxa", "deploy", project, ".", "--watch"],
+            ["deployxa", "deploy", project, "."],
             cwd=destination,
             check=False,
-            timeout=650,
+            timeout=300,
         )
         if rollout.returncode != 0:
-            print("Deployxa watch exited unsuccessfully. Checking the live release.")
+            print("Deployxa upload exited unsuccessfully. Checking the live release.")
     except subprocess.TimeoutExpired:
-        print("Deployxa watch timed out. Checking the live release.")
+        print("Deployxa upload timed out. Checking the live release.")
     try:
         print(json.dumps(smoke(url, commit)))
     except RuntimeError:
