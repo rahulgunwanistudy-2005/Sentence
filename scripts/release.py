@@ -97,6 +97,8 @@ def deploy(destination: Path, commit: str) -> None:
             previous = revision
     except (OSError, ValueError):
         pass
+    # CLI 1.0.8 sends DEPLOYXA_TOKEN from the environment without its Bearer prefix.
+    cli_env = {**os.environ, "DEPLOYXA_TOKEN": f"Bearer {token.removeprefix('Bearer ')}"}
     # Rollback aliases resolve through a linked folder, so link the export.
     link = destination / ".deployxa"
     link.mkdir(exist_ok=True)
@@ -104,6 +106,7 @@ def deploy(destination: Path, commit: str) -> None:
     login = subprocess.run(
         ["deployxa", "login", "--token", token],
         cwd=destination,
+        env=cli_env,
         capture_output=True,
         check=False,
         timeout=30,
@@ -115,6 +118,7 @@ def deploy(destination: Path, commit: str) -> None:
         rollout = subprocess.run(
             ["deployxa", "deploy", project, "."],
             cwd=destination,
+            env=cli_env,
             check=False,
             timeout=300,
         )
@@ -134,6 +138,7 @@ def deploy(destination: Path, commit: str) -> None:
                 rollback = subprocess.run(
                     ["deployxa", "rollback", "previous"],
                     cwd=destination,
+                    env=cli_env,
                     check=False,
                     timeout=120,
                 )
