@@ -2,33 +2,37 @@
 
 ## The five lines
 
-1. **Person and moment.** Maya is a fictional inbox owner whose transfer alert is buried in a sudden rush of sign-ups.
-2. **Flip.** Reframe the flood as a search for the one message that needs attention.
-3. **Payoff.** The working replay moves the original transfer line into the review tray.
-4. **Proof.** The local reader surfaced 21 of 32 alerts on the frozen synthetic benchmark. Keyword matching surfaced 3. The extra review work and empty-flood results are also visible.
+1. **Person and moment.** Maya (fictional) has a bank transfer alert buried in a sudden wave of sign-up emails.
+2. **Flip.** Treat the flood as a search for the one message that needs attention.
+3. **Payoff.** One click moves the original transfer line into the review tray.
+4. **Proof.** On the frozen synthetic test the local reader surfaced 21 of 32 buried alerts. Keyword search surfaced 3 of 32. The cost, about 120 harmless messages to review per flood against 39, is on the same card.
 5. **Tagline.** 600 emails. One that matters.
 
 ## Storyboard
 
-The draft runs 2:35 before any narration-driven timing adjustment. Capture only the working local product. Use captions and no music. Owner narration is pending.
+Planned length about 2:00 (estimated at 2.75 words per second, the owner's likely pace; the TTS placeholder runs a little faster). The limit is 3:00. Footage is the working local product, captured with Playwright. Captions on, no music. Owner narration is pending; the current rough cut uses a TTS placeholder voice.
 
-| Time | Scene | On screen and footage needed | Narration |
+Footage clips are 6.7 to 9.6 s long. Scenes were shortened so each clip holds its last frame for about 3 to 6 s instead of 10 to 14 s.
+
+| Time | Scene | On screen | Narration |
 | --- | --- | --- | --- |
-| 0:00–0:06 | s01 title | SignalKept, what it does, and who needs it. | SignalKept helps you find the alert buried in a sudden inbox flood. |
-| 0:06–0:17 | s02 statement | Label the scenario as fictional and name the buried transfer alert. | Maya’s inbox fills with sign-up emails. Somewhere in the flood is an alert about a bank transfer. The thing she needs is the line that tells her what happened. |
-| 0:17–0:39 | s03 footage | Show the fictional inbox count, click Find the alert and hold on the actual original line with local and simulated labels visible. | This is the running app with fictional mail. I click Find the alert. SignalKept reads the batch and brings one message into the review tray. Here’s the line from the fictional email. Your bank transfer was approved. The sender verification is simulated. The action is to check the official account directly. |
-| 0:39–0:59 | s04 footage | Open the set-aside pile from the single-alert result, search password, and expand a group to show the messages it contains. | I open the set-aside pile. The other five hundred and ninety-nine messages are still here in this view. I search for password and open a group of reset requests. Open a row for its reason and any available excerpt. SignalKept leaves the original mail untouched. |
-| 0:59–1:20 | s05 footage | Type the fictional sign-in details, confirm the synthetic challenge and show the actual disposition and local model status. | In Hide your own alert, I write an imaginary sign-in notice and ask the reader to find it. The screen tells me whether this exact message surfaced or stayed in the pile. This recording uses local checks. The result tells me Gemini did not check this message. |
-| 1:20–1:34 | s06 footage | Run the Nothing hidden scenario and hold on the real empty result and official-channel advice. | The empty replay shows what happens when the reader finds nothing worth surfacing. It reminds me there may still be an alert. I can check my critical accounts directly. |
-| 1:34–2:05 | s07 footage | Show the live results table, then a large benchmark comparison sourced from the frozen result file. | The frozen synthetic test has thirty floods. SignalKept surfaced twenty-one of thirty-two alerts. The Swiss keyword search surfaced three. That gain came with roughly one hundred and twenty harmless messages to review per flood, compared with thirty-nine for the keyword search. Each reader correctly cleared zero of the five empty floods. SignalKept chose the expected line for fifteen of the twenty-one alerts it surfaced. The results and missed cases are in the repository. |
-| 2:05–2:25 | s08 diagram | Title the card “Diagram of the local reader.” Show Read originals, Rank locally and Stream the result. | The same reader handles the seeded replay and locally uploaded originals. It groups repeated mail and ranks the batch. The browser gets a review tray and a pile you can search. Agentboxd forwarding and the Deployxa release path are separate from the local run shown here. |
-| 2:25–2:35 | s09 closing | End on the frozen tagline and keep the project title visible. | Start with the replay, then try a fictional alert of your own. Six hundred emails. One that matters. |
+| 0:00–0:06 | s01 title | SignalKept. "Find the alert buried in an inbox flood." "For people caught in a sudden inbox flood." | SignalKept helps you find the alert buried in a sudden inbox flood. |
+| 0:06–0:18 | s02 statement | Kicker "Maya (fictional)". "Her bank transfer alert is buried in a wave of sign-up emails." The real 600-tile inbox shot on the right. Source line: HHS HC3. | Maya’s inbox fills with sign-up emails. Somewhere in the flood is an alert about a bank transfer. The thing she needs is the line that tells her what happened. |
+| 0:18–0:33 | s03 footage | Label "Find the alert". 600-tile inbox, click, zoom on "Your bank transfer was approved." with the simulated-verification badge. | This is the running app with 600 fictional emails. I click Find the alert. One message rises into the review tray. Your bank transfer was approved. Sender verification is simulated. The advice is to check the account directly. |
+| 0:33–0:45 | s04 footage | Label "Set aside, not deleted: “password” finds resets in 5 languages". Pile, search "password", open a reset request. | The other 599 are set aside, not deleted. I search for password. Reset requests come back in 5 languages. Each row shows why it landed here. |
+| 0:45–1:00 | s05 footage | Label "Hide your own alert". Type an imaginary sign-in notice, submit, zoom on the result and the Gemini status. | In Hide your own alert, I bury an imaginary sign-in notice in a fresh flood. The screen tells me whether this exact message surfaced or stayed in the pile. It also says Gemini did not check this message. |
+| 1:00–1:10 | s06 footage | Label "An empty replay". Nothing-hidden result and the direct-check advice. | With nothing hidden, it says it found nothing, and that this is not proof. The next step is to check critical accounts directly. |
+| 1:10–1:22 | s07 footage | Label "Frozen synthetic test · Gemini rows not yet run". The app's results table, workload expanded. | This is the frozen synthetic test. 30 floods, with 32 alerts buried in them. Neither reader cleared any of the 5 empty floods. Every miss is listed in the repo. |
+| 1:22–1:32 | s07b proof | Kicker "Frozen synthetic test · 30 floods". Big "21 of 32". "buried alerts surfaced. Keyword search: 3 of 32." Source: "Cost: about 120 harmless messages to review per flood, vs 39 · eval/final-test.json". | SignalKept surfaced 21 of 32 buried alerts. Swiss keyword search surfaced 3. The cost is about 120 harmless messages to review per flood, against 39. |
+| 1:32–1:51 | s08 image | The gallery diagram card `out/gallery/08-architecture.png`, kicker "Diagram · How it works", dashed optional providers. | The same reader handles the seeded replay and locally uploaded originals. It groups repeated mail and ranks the batch. The browser gets a review tray and a pile you can search. Gemini and Agentboxd forwarding are optional steps on the same path. Their live checks are pending. |
+| 1:51–2:00 | s09 closing | SignalKept, "600 emails. One that matters.", "Built with Python · FastAPI · React", github.com/rahulgunwanistudy-2005/Sentence | Start with the replay, then try a fictional alert of your own. 600 emails. One that matters. |
 
 ## Muted-view checks
 
-- Keep the synthetic-data and local-reader labels readable in each affected shot.
-- Use the held evidence plate with both alert counts, both workload figures, the empty result and the source file. Confirm the first line and the warning remain readable at embed size.
-- Keep the diagram labelled. Add the verified demo and code destinations to the closing card only when those links work.
+- Numbers are written as digits in every line, so captions read "21 of 32", not "twenty-one of thirty-two". Read them aloud as words.
+- Keep "Fictional replay", "Synthetic mail" or "Local checks only" readable in each footage shot.
+- s07 still shows the two Gemini rows reading "Awaiting model evaluation"; the label says they are not yet run. A tighter crop needs a re-capture.
+- s08 has no scene label, because the card's own kicker already says "Diagram" and a label would cover it. Captions sit over the card's dashed-box legend, so the s08-2 line says the providers are optional and pending.
 
 ## Narration takes
 
@@ -43,42 +47,43 @@ The draft runs 2:35 before any narration-driven timing adjustment. Capture only 
 
 ### s03
 
-- This is the running app with fictional mail. I click Find the alert.
-- SignalKept reads the batch and brings one message into the review tray.
-- Here’s the line from the fictional email. Your bank transfer was approved.
-- The sender verification is simulated. The action is to check the official account directly.
+- This is the running app with 600 fictional emails. I click Find the alert.
+- One message rises into the review tray. Your bank transfer was approved.
+- Sender verification is simulated. The advice is to check the account directly.
 
 ### s04
 
-- I open the set-aside pile. The other five hundred and ninety-nine messages are still here in this view.
-- I search for password and open a group of reset requests. Open a row for its reason and any available excerpt.
-- SignalKept leaves the original mail untouched.
+- The other 599 are set aside, not deleted. I search for password.
+- Reset requests come back in 5 languages. Each row shows why it landed here.
 
 ### s05
 
-- In Hide your own alert, I write an imaginary sign-in notice and ask the reader to find it.
+- In Hide your own alert, I bury an imaginary sign-in notice in a fresh flood.
 - The screen tells me whether this exact message surfaced or stayed in the pile.
-- This recording uses local checks. The result tells me Gemini did not check this message.
+- It also says Gemini did not check this message.
 
 ### s06
 
-- The empty replay shows what happens when the reader finds nothing worth surfacing.
-- It reminds me there may still be an alert. I can check my critical accounts directly.
+- With nothing hidden, it says it found nothing, and that this is not proof.
+- The next step is to check critical accounts directly.
 
 ### s07
 
-- The frozen synthetic test has thirty floods. SignalKept surfaced twenty-one of thirty-two alerts. The Swiss keyword search surfaced three.
-- That gain came with roughly one hundred and twenty harmless messages to review per flood, compared with thirty-nine for the keyword search.
-- Each reader correctly cleared zero of the five empty floods. SignalKept chose the expected line for fifteen of the twenty-one alerts it surfaced.
-- The results and missed cases are in the repository.
+- This is the frozen synthetic test. 30 floods, with 32 alerts buried in them.
+- Neither reader cleared any of the 5 empty floods. Every miss is listed in the repo.
+
+### s07b
+
+- SignalKept surfaced 21 of 32 buried alerts. Swiss keyword search surfaced 3.
+- The cost is about 120 harmless messages to review per flood, against 39.
 
 ### s08
 
 - The same reader handles the seeded replay and locally uploaded originals. It groups repeated mail and ranks the batch.
 - The browser gets a review tray and a pile you can search.
-- Agentboxd forwarding and the Deployxa release path are separate from the local run shown here.
+- Gemini and Agentboxd forwarding are optional steps on the same path. Their live checks are pending.
 
 ### s09
 
 - Start with the replay, then try a fictional alert of your own.
-- Six hundred emails. One that matters.
+- 600 emails. One that matters.

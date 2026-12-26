@@ -4,7 +4,7 @@
     "tagline": "600 emails. One that matters.",
     "forWho": "People caught in a subscription flood",
     "maxSeconds": 180,
-    "targetSeconds": 155,
+    "targetSeconds": 120,
     "fps": 30,
     "width": 1920,
     "height": 1080,
@@ -21,7 +21,7 @@
       "file": null
     },
     "captions": true,
-    "thumbnailShot": "raw/shots/payoff.png",
+    "thumbnailShot": "raw/shots/payoff-tray.png",
     "gallery": [
       {
         "shot": "raw/shots/opening.png",
@@ -31,17 +31,17 @@
       {
         "shot": "raw/shots/payoff.png",
         "kicker": "The original line",
-        "caption": "One alert surfaces, quoted word for word."
+        "caption": "One alert surfaces, quoted word for word. Sender verification is simulated."
       },
       {
         "shot": "raw/shots/pile.png",
         "kicker": "Set aside, not deleted",
-        "caption": "Search the other 599 and see why each landed there."
+        "caption": "Search the other 599. “password” finds reset requests in 5 languages."
       },
       {
         "shot": "raw/shots/challenge.png",
         "kicker": "Hide your own alert",
-        "caption": "Bury a fictional message and watch it come back."
+        "caption": "Bury a fictional message and see whether it comes back."
       },
       {
         "shot": "raw/shots/empty.png",
@@ -62,7 +62,7 @@
       "minSeconds": 6,
       "title": "SignalKept",
       "subtitle": "Find the alert buried in an inbox flood",
-      "forWho": "For people caught in a sudden inbox flood",
+      "forWho": "people caught in a sudden inbox flood",
       "lines": [
         "SignalKept helps you find the alert buried in a sudden inbox flood."
       ]
@@ -70,26 +70,26 @@
     {
       "id": "s02",
       "type": "statement",
-      "minSeconds": 11,
-      "kicker": "Fictional scenario",
-      "text": "A transfer alert is buried in a wave of sign-up emails.",
+      "minSeconds": 10,
+      "kicker": "Maya (fictional)",
+      "text": "Her bank transfer alert is buried in a wave of sign-up emails.",
       "source": "Diversion tactic documented by HHS HC3",
       "lines": [
         "Maya’s inbox fills with sign-up emails. Somewhere in the flood is an alert about a bank transfer.",
         "The thing she needs is the line that tells her what happened."
-      ]
+      ],
+      "photo": "raw/shots/opening.png"
     },
     {
       "id": "s03",
       "type": "footage",
-      "minSeconds": 22,
+      "minSeconds": 13,
       "label": "Find the alert",
       "describe": "Show the fictional inbox count, click Find the alert and hold on the actual original line with local and simulated labels visible.",
       "lines": [
-        "This is the running app with fictional mail. I click Find the alert.",
-        "SignalKept reads the batch and brings one message into the review tray.",
-        "Here’s the line from the fictional email. Your bank transfer was approved.",
-        "The sender verification is simulated. The action is to check the official account directly."
+        "This is the running app with 600 fictional emails. I click Find the alert.",
+        "One message rises into the review tray. Your bank transfer was approved.",
+        "Sender verification is simulated. The advice is to check the account directly."
       ],
       "footage": "raw/s03.mp4",
       "clicks": "raw/s03.clicks.json",
@@ -103,13 +103,12 @@
     {
       "id": "s04",
       "type": "footage",
-      "minSeconds": 20,
-      "label": "Inspect the set-aside pile",
+      "minSeconds": 12,
+      "label": "Set aside, not deleted: “password” finds resets in 5 languages",
       "describe": "Open the set-aside pile from the single-alert result, search password, and expand a group to show the messages it contains.",
       "lines": [
-        "I open the set-aside pile. The other five hundred and ninety-nine messages are still here in this view.",
-        "I search for password and open a group of reset requests. Open a row for its reason and any available excerpt.",
-        "SignalKept leaves the original mail untouched."
+        "The other 599 are set aside, not deleted. I search for password.",
+        "Reset requests come back in 5 languages. Each row shows why it landed here."
       ],
       "footage": "raw/s04.mp4",
       "clicks": "raw/s04.clicks.json",
@@ -123,13 +122,13 @@
     {
       "id": "s05",
       "type": "footage",
-      "minSeconds": 21,
+      "minSeconds": 12,
       "label": "Hide your own alert",
       "describe": "Type the fictional sign-in details, confirm the synthetic challenge and show the actual disposition and local model status.",
       "lines": [
-        "In Hide your own alert, I write an imaginary sign-in notice and ask the reader to find it.",
+        "In Hide your own alert, I bury an imaginary sign-in notice in a fresh flood.",
         "The screen tells me whether this exact message surfaced or stayed in the pile.",
-        "This recording uses local checks. The result tells me Gemini did not check this message."
+        "It also says Gemini did not check this message."
       ],
       "footage": "raw/s05.mp4",
       "clicks": "raw/s05.clicks.json",
@@ -143,12 +142,12 @@
     {
       "id": "s06",
       "type": "footage",
-      "minSeconds": 14,
+      "minSeconds": 10,
       "label": "An empty replay",
       "describe": "Run the Nothing hidden scenario and hold on the real empty result and official-channel advice.",
       "lines": [
-        "The empty replay shows what happens when the reader finds nothing worth surfacing.",
-        "It reminds me there may still be an alert. I can check my critical accounts directly."
+        "With nothing hidden, it says it found nothing, and that this is not proof.",
+        "The next step is to check critical accounts directly."
       ],
       "footage": "raw/s06.mp4",
       "clicks": "raw/s06.clicks.json",
@@ -162,14 +161,12 @@
     {
       "id": "s07",
       "type": "footage",
-      "minSeconds": 31,
-      "label": "Frozen synthetic test",
+      "minSeconds": 11,
+      "label": "Frozen synthetic test · Gemini rows not yet run",
       "describe": "Open the frozen result table, expand workload and empty outcomes, and hold so both comparisons can be read.",
       "lines": [
-        "The frozen synthetic test has thirty floods. SignalKept surfaced twenty-one of thirty-two alerts. The Swiss keyword search surfaced three.",
-        "That gain came with roughly one hundred and twenty harmless messages to review per flood, compared with thirty-nine for the keyword search.",
-        "Each reader correctly cleared zero of the five empty floods. SignalKept chose the expected line for fifteen of the twenty-one alerts it surfaced.",
-        "The results and missed cases are in the repository."
+        "This is the frozen synthetic test. 30 floods, with 32 alerts buried in them.",
+        "Neither reader cleared any of the 5 empty floods. Every miss is listed in the repo."
       ],
       "footage": "raw/s07.mp4",
       "clicks": "raw/s07.clicks.json",
@@ -181,42 +178,44 @@
       "maxSpeed": 1.0
     },
     {
+      "id": "s07b",
+      "type": "proof",
+      "minSeconds": 9,
+      "kicker": "Frozen synthetic test · 30 floods",
+      "number": "21 of 32",
+      "caption": "buried alerts surfaced. Keyword search: 3 of 32.",
+      "source": "Cost: about 120 harmless messages to review per flood, vs 39 · eval/final-test.json",
+      "lines": [
+        "SignalKept surfaced 21 of 32 buried alerts. Swiss keyword search surfaced 3.",
+        "The cost is about 120 harmless messages to review per flood, against 39."
+      ]
+    },
+    {
       "id": "s08",
-      "type": "diagram",
-      "minSeconds": 20,
-      "title": "Diagram of the local reader",
-      "steps": [
-        {
-          "title": "Read originals",
-          "sub": "Replay or locally uploaded files"
-        },
-        {
-          "title": "Rank locally",
-          "sub": "Group repeated mail and choose a candidate line"
-        },
-        {
-          "title": "Stream the result",
-          "sub": "Review tray and searchable pile"
-        }
-      ],
-      "highlight": 1,
+      "type": "image",
+      "minSeconds": 15,
       "lines": [
         "The same reader handles the seeded replay and locally uploaded originals. It groups repeated mail and ranks the batch.",
         "The browser gets a review tray and a pile you can search.",
-        "Agentboxd forwarding and the Deployxa release path are separate from the local run shown here."
-      ]
+        "Gemini and Agentboxd forwarding are optional steps on the same path. Their live checks are pending."
+      ],
+      "image": "out/gallery/08-architecture.png",
+      "fit": "contain",
+      "describe": "Labelled diagram card (kicker reads Diagram · How it works): replay and uploaded originals through one local reader; dashed boxes are optional providers with live checks pending."
     },
     {
       "id": "s09",
       "type": "closing",
-      "minSeconds": 10,
+      "minSeconds": 9,
       "title": "SignalKept",
       "tagline": "600 emails. One that matters.",
       "builtWith": "Python · FastAPI · React",
-      "links": [],
+      "links": [
+        "github.com/rahulgunwanistudy-2005/Sentence"
+      ],
       "lines": [
         "Start with the replay, then try a fictional alert of your own.",
-        "Six hundred emails. One that matters."
+        "600 emails. One that matters."
       ]
     }
   ]
